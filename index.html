@@ -1,21 +1,743 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Tor Relay Node Status</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ffur34 — SFW Booru</title>
   <style>
-    body { background: #0d0d0d; color: #00ff66; font-family: monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-    .box { border: 1px solid #00ff66; padding: 30px; max-width: 500px; box-shadow: 0 0 15px rgba(0,255,102,0.2); }
-    h2 { margin-top: 0; color: #a855f7; }
+    :root {
+      --bg: #aae5a4;
+      --bg-alt: #97d890;
+      --panel: #c2f0bd;
+      --border: #6eb367;
+      --text: #000000;
+      --muted: #294d26;
+      --link: #000099;
+      --link-hover: #3333ff;
+      --tag-owner: #a00000;
+      --tag-copy: #990099;
+      --tag-char: #006600;
+      --tag-meta: #000099;
+      --input-bg: #ffffff;
+      --thumb-bg: #e6fae4;
+      --safe-badge: #1e7e34;
+    }
+
+    body.dark {
+      --bg: #111613;
+      --bg-alt: #18201b;
+      --panel: #1b241f;
+      --border: #2e4235;
+      --text: #e6f2e8;
+      --muted: #8cb096;
+      --link: #7dc788;
+      --link-hover: #a7e8b0;
+      --tag-owner: #ff7b7b;
+      --tag-copy: #d98cff;
+      --tag-char: #75e080;
+      --tag-meta: #7aaaff;
+      --input-bg: #0d120f;
+      --thumb-bg: #141c17;
+      --safe-badge: #23a55a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* ШАПКА КАК НА R34 */
+    header {
+      padding: 12px 18px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--safe-badge);
+    }
+
+    .sfw-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: var(--safe-badge);
+      color: #fff;
+      border-radius: 3px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* ПЛАШКА ВЛАДЕЛЬЦА СВЕРХУ */
+    .notice-bar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 18px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ОСНОВНАЯ СЕТКА BOORU */
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 18px;
+      padding: 16px 18px 32px;
+      max-width: 1280px;
+    }
+
+    /* ЛЕВАЯ КОЛОНКА (ПОИСК, ВЛАДЕЛЕЦ, ТЕГИ) */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .side-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .side-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 4px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 4px 6px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .search-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--bg-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* КАРТОЧКА ВЛАДЕЛЬЦА В САЙДБАРЕ */
+    .owner-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .owner-avatar-wrap {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+
+    .owner-avatar {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #1b241f;
+      display: block;
+    }
+
+    .owner-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #747f8d;
+      border: 2px solid var(--panel);
+    }
+
+    .status-online { background: #23a55a; }
+    .status-idle { background: #f0b232; }
+    .status-dnd { background: #f23f43; }
+
+    .owner-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .owner-role {
+      font-size: 11px;
+      color: var(--tag-owner);
+      font-weight: 700;
+    }
+
+    .owner-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .discord-live {
+      font-size: 11px;
+      padding: 6px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      margin-top: 6px;
+    }
+
+    /* СПИСОК ТЕГОВ */
+    .tag-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tag-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .tag-link {
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .tag-owner { color: var(--tag-owner); font-weight: 700; }
+    .tag-copy { color: var(--tag-copy); }
+    .tag-char { color: var(--tag-char); }
+    .tag-meta { color: var(--tag-meta); }
+
+    .tag-count {
+      color: var(--muted);
+    }
+
+    /* ПРАВАЯ ЧАСТЬ (ПОСТЫ) */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .filter-info {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .posts-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .thumb-card {
+      width: 175px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      padding: 6px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .thumb-card:hover {
+      border-color: var(--link);
+    }
+
+    .thumb-box {
+      width: 100%;
+      height: 175px;
+      background: var(--thumb-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .thumb-placeholder-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .thumb-footer {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .rating-safe {
+      color: var(--safe-badge);
+      font-weight: 700;
+    }
+
+    /* МОДАЛЬНОЕ ОКНО ПРОСМОТРА ПОСТА */
+    .post-view {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 14px;
+      gap: 16px;
+    }
+
+    .post-view.active {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+    }
+
+    .post-view-img {
+      width: 100%;
+      min-height: 240px;
+      background: var(--thumb-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .post-view-img img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+    }
+
+    .post-details h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .post-details p {
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .btn-action {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-top: 6px;
+    }
+
+    .btn-action:hover {
+      text-decoration: none;
+      border-color: var(--link);
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .post-view.active {
+        grid-template-columns: 1fr;
+      }
+      .thumb-card {
+        width: calc(50% - 8px);
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>[ THE TOR PROJECT // RELAY NODE ]</h2>
-    <p>> STATUS: ONLINE (v3 Onion Service)</p>
-    <p>> ENCRYPTION: AES-256-CTR / TLS 1.3</p>
-    <p>> ROUTING: 3-Hop Anonymous Circuit Active</p>
-    <p>> NODE ID: 0x9F84A2C1E7B04D3F</p>
+
+  <header>
+    <div class="logo-wrap">
+      <a href="#" class="logo" onclick="resetFilter(); return false;">Rule34<span>.ffur</span></a>
+      <span class="sfw-pill">SFW ONLY</span>
+    </div>
+
+    <nav>
+      <a href="#" onclick="resetFilter(); return false;">Posts</a>
+      <a href="https://discord.com/users/1237774795417063455" target="_blank" rel="noopener">Discord (furryyis)</a>
+      <a href="https://www.roblox.com/search/users?keyword=JAKE19G" target="_blank" rel="noopener">Roblox (JAKE19G)</a>
+      <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" rel="noopener">Changed</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">Dark Mode</button>
+  </header>
+
+  <div class="notice-bar">
+    <div>
+      <strong>Статус сайта:</strong> Безопасный режим (No NSFW) • <strong>Владелец:</strong> <span style="color: var(--tag-owner); font-weight:700;">ffur</span> [Admin]
+    </div>
+    <div>
+      Rating: <strong style="color: var(--safe-badge);">Safe</strong>
+    </div>
   </div>
+
+  <div class="layout">
+    <!-- ЛЕВАЯ КОЛОНКА -->
+    <aside class="sidebar">
+      <!-- ПОИСК -->
+      <div class="side-box">
+        <div class="side-title">Search</div>
+        <form class="search-form" onsubmit="applySearch(event)">
+          <input type="text" class="search-input" id="search-input" placeholder="тег (напр. changed, ffur)" />
+          <button type="submit" class="search-btn">Go</button>
+        </form>
+      </div>
+
+      <!-- ВЛАДЕЛЕЦ САЙТА -->
+      <div class="side-box">
+        <div class="side-title">Site Owner [Admin]</div>
+        <div class="owner-card">
+          <div class="owner-avatar-wrap">
+            <img class="owner-avatar" id="owner-avatar" src="avatar.png" alt="ffur" onerror="this.style.opacity='0.3'" />
+            <span class="owner-dot" id="owner-dot"></span>
+          </div>
+          <div>
+            <div class="owner-name" id="owner-name">ffur</div>
+            <div class="owner-role">[Owner / Admin]</div>
+            <div class="owner-meta">furryyis • he/him • SuS</div>
+          </div>
+        </div>
+
+        <div class="discord-live" id="discord-live">
+          Discord: загрузка статуса...
+        </div>
+
+        <div style="margin-top:8px;">
+          <button class="btn-action" onclick="copyDiscord()" id="copy-dc-btn">Копировать Discord</button>
+        </div>
+      </div>
+
+      <!-- ТЕГИ -->
+      <div class="side-box">
+        <div class="side-title">Tags</div>
+        <ul class="tag-list">
+          <li><a class="tag-link tag-owner" onclick="filterTag('ffur')">ffur</a><span class="tag-count">4</span></li>
+          <li><a class="tag-link tag-char" onclick="filterTag('furry')">furry</a><span class="tag-count">4</span></li>
+          <li><a class="tag-link tag-char" onclick="filterTag('latex_creature')">latex_creature</a><span class="tag-count">1</span></li>
+          <li><a class="tag-link tag-copy" onclick="filterTag('changed_(game)')">changed_(game)</a><span class="tag-count">1</span></li>
+          <li><a class="tag-link tag-copy" onclick="filterTag('roblox')">roblox</a><span class="tag-count">1</span></li>
+          <li><a class="tag-link tag-copy" onclick="filterTag('discord')">discord</a><span class="tag-count">1</span></li>
+          <li><a class="tag-link tag-meta" onclick="filterTag('he/him')">he/him</a><span class="tag-count">4</span></li>
+          <li><a class="tag-link tag-meta" onclick="filterTag('rating:safe')">rating:safe</a><span class="tag-count">4</span></li>
+          <li><a class="tag-link tag-meta" onclick="filterTag('sfw_only')">sfw_only</a><span class="tag-count">4</span></li>
+        </ul>
+      </div>
+
+      <!-- СТАТИСТИКА -->
+      <div class="side-box">
+        <div class="side-title">Statistics</div>
+        <div style="font-size:12px;">
+          <div>Posts: <strong>4</strong> (SFW)</div>
+          <div>NSFW: <strong>0</strong> (Disabled)</div>
+          <div>Member since: <strong>09.05.2024</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ КОЛОНКА -->
+    <main class="main-area">
+      <div class="filter-info" id="filter-info">
+        <span>Показаны все посты (Rating: Safe)</span>
+      </div>
+
+      <!-- ПРОСМОТР ВЫБРАННОГО ПОСТА -->
+      <div class="post-view" id="post-view">
+        <div class="post-view-img" id="pv-media"></div>
+        <div class="post-details">
+          <h2 id="pv-title">Post #1</h2>
+          <p id="pv-desc"></p>
+          <p><strong>Rating:</strong> <span class="rating-safe">Safe (SFW)</span></p>
+          <p><strong>Owner:</strong> <span style="color:var(--tag-owner); font-weight:700;">ffur</span></p>
+          <p><strong>Tags:</strong> <span id="pv-tags"></span></p>
+          <div>
+            <a href="#" class="btn-action" id="pv-link" target="_blank" rel="noopener">Открыть ссылку</a>
+            <button class="btn-action" onclick="closePost()">Закрыть</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЕТКА ПОСТОВ -->
+      <div class="posts-grid" id="posts-grid">
+        <div class="thumb-card" data-tags="ffur furry he/him rating:safe sfw_only"
+             onclick="openPost('Post #1 — Владелец сайта (ffur)', 'Аватар владельца сайта. Подтягивается прямо из Discord.', 'ffur furry he/him rating:safe sfw_only', 'https://discord.com/users/1237774795417063455', 'avatar')">
+          <div class="thumb-box">
+            <img id="post-avatar-img" src="avatar.png" alt="ffur" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="thumb-placeholder-title">ffur</div>
+              <div class="thumb-placeholder-sub">Owner Avatar</div>
+            </div>
+          </div>
+          <div class="thumb-footer">
+            <span>#1 ffur</span>
+            <span class="rating-safe">Safe</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-tags="ffur furry changed_(game) latex_creature he/him rating:safe sfw_only"
+             onclick="openPost('Post #2 — Любимая игра: CHANGED', 'Любимая игра владельца сайта — Changed.', 'ffur furry changed_(game) latex_creature he/him rating:safe sfw_only', 'https://store.steampowered.com/app/814540/Changed/', 'changed')">
+          <div class="thumb-box">
+            <img src="changed.jpg" alt="Changed" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <div style="display:none;">
+              <div class="thumb-placeholder-title">CHANGED</div>
+              <div class="thumb-placeholder-sub">Favorite Game</div>
+            </div>
+          </div>
+          <div class="thumb-footer">
+            <span>#2 changed</span>
+            <span class="rating-safe">Safe</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-tags="ffur furry discord furryyis he/him rating:safe sfw_only"
+             onclick="openPost('Post #3 — Discord: furryyis', 'Основной профиль Discord владельца сайта (тег гильдии: SuS).', 'ffur furry discord furryyis he/him rating:safe sfw_only', 'https://discord.com/users/1237774795417063455', 'discord')">
+          <div class="thumb-box">
+            <div>
+              <div class="thumb-placeholder-title">Discord</div>
+              <div class="thumb-placeholder-sub">furryyis • SuS</div>
+            </div>
+          </div>
+          <div class="thumb-footer">
+            <span>#3 discord</span>
+            <span class="rating-safe">Safe</span>
+          </div>
+        </div>
+
+        <div class="thumb-card" data-tags="ffur furry roblox jake19g he/him rating:safe sfw_only"
+             onclick="openPost('Post #4 — Roblox: JAKE19G', 'Привязанный аккаунт Roblox владельца сайта.', 'ffur furry roblox jake19g he/him rating:safe sfw_only', 'https://www.roblox.com/search/users?keyword=JAKE19G', 'roblox')">
+          <div class="thumb-box">
+            <div>
+              <div class="thumb-placeholder-title">Roblox</div>
+              <div class="thumb-placeholder-sub">JAKE19G</div>
+            </div>
+          </div>
+          <div class="thumb-footer">
+            <span>#4 roblox</span>
+            <span class="rating-safe">Safe</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DISCORD_ID = "1237774795417063455";
+    let currentAvatarSrc = "avatar.png";
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const btn = document.getElementById("theme-btn");
+      btn.textContent = document.body.classList.contains("dark") ? "Classic Green" : "Dark Mode";
+    }
+
+    function copyDiscord() {
+      navigator.clipboard.writeText("furryyis").then(() => {
+        const btn = document.getElementById("copy-dc-btn");
+        btn.textContent = "Скопировано: furryyis";
+        setTimeout(() => { btn.textContent = "Копировать Discord"; }, 1600);
+      });
+    }
+
+    function filterTag(tag) {
+      document.getElementById("search-input").value = tag;
+      runFilter(tag);
+    }
+
+    function applySearch(e) {
+      e.preventDefault();
+      runFilter(document.getElementById("search-input").value.trim());
+    }
+
+    function resetFilter() {
+      document.getElementById("search-input").value = "";
+      runFilter("");
+      closePost();
+    }
+
+    function runFilter(query) {
+      const q = query.toLowerCase();
+      const cards = document.querySelectorAll(".thumb-card");
+      let shown = 0;
+
+      cards.forEach(card => {
+        const tags = card.getAttribute("data-tags").toLowerCase();
+        const match = !q || tags.includes(q);
+        card.style.display = match ? "block" : "none";
+        if (match) shown++;
+      });
+
+      const info = document.getElementById("filter-info");
+      info.innerHTML = q
+        ? `Поиск по тегу: <strong>${q}</strong> (найдено: ${shown}) • <a href="#" onclick="resetFilter(); return false;">Сбросить</a>`
+        : `Показаны все посты: ${shown} (Rating: Safe)`;
+    }
+
+    function openPost(title, desc, tags, link, type) {
+      const view = document.getElementById("post-view");
+      const media = document.getElementById("pv-media");
+      document.getElementById("pv-title").textContent = title;
+      document.getElementById("pv-desc").textContent = desc;
+      document.getElementById("pv-tags").textContent = tags;
+      document.getElementById("pv-link").href = link;
+
+      if (type === "avatar") {
+        media.innerHTML = `<img src="${currentAvatarSrc}" alt="ffur" />`;
+      } else if (type === "changed") {
+        media.innerHTML = `<img src="changed.jpg" alt="Changed" onerror="this.outerHTML='<div><strong>CHANGED</strong><br><span style=font-size:12px>Залей changed.jpg в репозиторий для обложки</span></div>'" />`;
+      } else {
+        media.innerHTML = `<div><strong style="font-size:18px;">${title}</strong><br><br><span style="font-size:12px;">${desc}</span></div>`;
+      }
+
+      view.classList.add("active");
+      view.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closePost() {
+      document.getElementById("post-view").classList.remove("active");
+    }
+
+    function updateDiscord() {
+      fetch(`https://api.lanyard.rest/v1/users/${DISCORD_ID}`)
+        .then(r => {
+          if (!r.ok) throw new Error("no_lanyard");
+          return r.json();
+        })
+        .then(({ data }) => {
+          if (!data) return;
+
+          document.getElementById("owner-dot").className = "owner-dot status-" + data.discord_status;
+
+          if (data.discord_user && data.discord_user.avatar) {
+            const ext = data.discord_user.avatar.startsWith("a_") ? "gif" : "png";
+            currentAvatarSrc = `https://cdn.discordapp.com/avatars/${DISCORD_ID}/${data.discord_user.avatar}.${ext}?size=256`;
+
+            const av = document.getElementById("owner-avatar");
+            av.style.opacity = "1";
+            av.src = currentAvatarSrc;
+
+            const postAv = document.getElementById("post-avatar-img");
+            postAv.src = currentAvatarSrc;
+            postAv.style.display = "block";
+            if (postAv.nextElementSibling) postAv.nextElementSibling.style.display = "none";
+          }
+
+          const statuses = {
+            online: "В сети",
+            idle: "Неактивен",
+            dnd: "Не беспокоить",
+            offline: "Не в сети"
+          };
+
+          let text = `Статус: <strong>${statuses[data.discord_status] || "В сети"}</strong>`;
+          if (data.listening_to_spotify && data.spotify) {
+            text += `<br>Spotify: ${data.spotify.song} — ${data.spotify.artist}`;
+          } else {
+            const game = data.activities.find(a => a.type === 0);
+            if (game) {
+              text += `<br>Играет в: <strong>${game.name}</strong>`;
+            }
+          }
+          document.getElementById("discord-live").innerHTML = text;
+        })
+        .catch(() => {
+          document.getElementById("discord-live").innerHTML =
+            `Статус: <strong>оффлайн / не подключен</strong><br><span style="opacity:0.8;">Зайди на discord.gg/lanyard</span>`;
+        });
+    }
+
+    updateDiscord();
+    setInterval(updateDiscord, 15000);
+  </script>
 </body>
 </html>
