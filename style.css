@@ -1,19 +1,245 @@
-.char-img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 6px;
-    margin-bottom: 15px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.char-placeholder {
+body {
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.7;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 50px 20px 30px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header-content h1 {
+    font-size: 3.5em;
+    color: #fff;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a0a0a0;
+    font-size: 1.1em;
+    font-weight: 300;
+}
+
+nav {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: 500;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+/* ===== MAIN ===== */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+section {
+    margin-bottom: 60px;
+}
+
+section h2 {
+    font-size: 2.2em;
+    color: #1a1a2e;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #1a1a2e;
+    font-weight: 700;
+}
+
+/* ===== ABOUT ===== */
+.about-content {
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.about-text p {
+    font-size: 1.1em;
+    color: #444;
+    line-height: 1.8;
+}
+
+/* ===== CHARACTER CARDS ===== */
+.char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.char-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.char-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+.char-image {
     width: 100%;
-    height: 220px;
-    background: #eee;
-    border-radius: 6px;
+    height: 280px;
+    overflow: hidden;
+    background: #e8e8e8;
+}
+
+.char-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.char-card:hover .char-image img {
+    transform: scale(1.05);
+}
+
+.char-image.placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 4em;
+    font-size: 5em;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+}
+
+.char-info {
+    padding: 25px;
+}
+
+.char-info h3 {
+    font-size: 1.5em;
+    color: #1a1a2e;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.char-role {
+    display: inline-block;
+    background: #1a1a2e;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: 500;
     margin-bottom: 15px;
+}
+
+.char-info p {
+    color: #555;
+    font-size: 0.95em;
+    line-height: 1.7;
+}
+
+/* ===== LORE ===== */
+.lore-content {
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.lore-content > p {
+    font-size: 1.1em;
+    color: #444;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.lore-block {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #1a1a2e;
+}
+
+.lore-block h3 {
+    font-size: 1.3em;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.lore-block p {
+    color: #555;
+    font-size: 1em;
+    line-height: 1.7;
+}
+
+/* ===== GALLERY ===== */
+.gallery-intro {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: #1a1a2e;
+    color: #a0a0a0;
+    margin-top: 60px;
+    font-size: 0.95em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .header-content h1 {
+        font-size: 2.5em;
+    }
+    
+    nav {
+        gap: 5px;
+    }
+    
+    nav a {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    
+    .char-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    section h2 {
+        font-size: 1.8em;
+    }
 }
