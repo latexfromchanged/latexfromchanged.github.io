@@ -3,186 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Changed Wiki — Фан-сайт</title>
+    <title>Changed — Fan Site</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="wiki-layout">
-        <!-- Боковая навигация -->
-        <aside class="sidebar">
-            <div class="sidebar-logo">
-                <img src="Changed_logo.jpg" alt="Changed">
+    <nav class="topnav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Changed</a>
+            <div class="nav-links">
+                <a href="#about">Обзор</a>
+                <a href="#characters">Персонажи</a>
+                <a href="#lore">Лор</a>
+                <a href="#gallery">Галерея</a>
             </div>
-            <nav class="sidebar-nav">
-                <a href="#overview" class="nav-link active">📖 Обзор</a>
-                <a href="#characters" class="nav-link">👤 Персонажи</a>
-                <a href="#colin" class="nav-link sub">— Колин</a>
-                <a href="#puro" class="nav-link sub">— Puro</a>
-                <a href="#latex" class="nav-link sub">— Латексные существа</a>
-                <a href="#lore" class="nav-link">📚 Лор</a>
-                <a href="#laboratory" class="nav-link sub">— Лаборатория</a>
-                <a href="#experiment" class="nav-link sub">— Эксперименты</a>
-                <a href="#gallery" class="nav-link">🖼️ Галерея</a>
-            </nav>
-        </aside>
+        </div>
+    </nav>
 
-        <!-- Основной контент -->
-        <main class="content">
-            <!-- Обзор -->
-            <section id="overview">
-                <h1>Changed</h1>
-                <p class="intro">
-                    <strong>Changed</strong> — инди-игра в жанре puzzle/adventure, созданная разработчиком 
-                    <strong>DragonSnow (Latte)</strong>. История о человеке по имени Колин, который просыпается 
-                    в научной лаборатории, наполненной латексными существами, и должен найти путь к свободе.
-                </p>
-                <div class="info-box">
-                    <div class="info-row"><span>Жанр:</span> Puzzle / Adventure</div>
-                    <div class="info-row"><span>Разработчик:</span> DragonSnow (Latte)</div>
-                    <div class="info-row"><span>Платформа:</span> PC (Steam)</div>
-                    <div class="info-row"><span>Движок:</span> RPG Maker</div>
+    <header class="hero">
+        <div class="hero-inner">
+            <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
+            <p class="hero-sub">Фан-сайт по инди-игре DragonSnow</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="section">
+            <div class="section-label">01 — Обзор</div>
+            <h2>Об игре</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Changed</strong> — инди-игра в жанре puzzle/adventure от разработчика DragonSnow (Latte). История о человеке по имени Колин, который просыпается в научной лаборатории, наполненной латексными существами.</p>
+                    <p>Его цель — найти путь к свободе, избегая трансформации. Игра известна напряжённым стелс-геймплеем и глубоким лором, раскрывающимся через взаимодействие с персонажами.</p>
                 </div>
-            </section>
-
-            <!-- Персонажи -->
-            <section id="characters">
-                <h2>Персонажи</h2>
-                <p>Основные персонажи игры Changed.</p>
-            </section>
-
-            <section id="colin" class="char-section">
-                <div class="char-header">
-                    <div class="char-photo">
-                        <img src="colin.jpg" alt="Колин">
-                    </div>
-                    <div class="char-details">
-                        <h3>Колин (Colin)</h3>
-                        <table class="char-table">
-                            <tr><td>Роль</td><td>Главный герой</td></tr>
-                            <tr><td>Вид</td><td>Человек</td></tr>
-                            <tr><td>Статус</td><td>Выживший</td></tr>
-                        </table>
-                    </div>
+                <div class="about-meta">
+                    <div class="meta-item"><span>Жанр</span><strong>Puzzle / Adventure</strong></div>
+                    <div class="meta-item"><span>Разработчик</span><strong>DragonSnow</strong></div>
+                    <div class="meta-item"><span>Платформа</span><strong>PC (Steam)</strong></div>
+                    <div class="meta-item"><span>Движок</span><strong>RPG Maker</strong></div>
                 </div>
-                <div class="char-desc">
-                    <p>Обычный человек, оказавшийся в лабораторном комплексе по неизвестным причинам. Не обладает специальными навыками — полагается только на инстинкт выживания. Игрок управляет Колином на протяжении всей игры, проводя его через опасные зоны лаборатории.</p>
-                    <p>Главная угроза для Колина — контакт с латексными существами, который приводит к необратимой трансформации. Единственный союзник — латексный волк Puro.</p>
+            </div>
+        </section>
+
+        <section id="characters" class="section">
+            <div class="section-label">02 — Персонажи</div>
+            <h2>Персонажи</h2>
+
+            <article class="char-block">
+                <div class="char-visual">
+                    <img src="colin.jpg" alt="Колин">
                 </div>
-            </section>
-
-            <section id="puro" class="char-section">
-                <div class="char-header">
-                    <div class="char-photo">
-                        <img src="puro.jpg" alt="Puro">
+                <div class="char-body">
+                    <h3>Колин</h3>
+                    <div class="char-tags">
+                        <span>Главный герой</span>
+                        <span>Человек</span>
                     </div>
-                    <div class="char-details">
-                        <h3>Puro (Пуро)</h3>
-                        <table class="char-table">
-                            <tr><td>Роль</td><td>Проводник / Союзник</td></tr>
-                            <tr><td>Вид</td><td>Латексный волк (чёрный)</td></tr>
-                            <tr><td>Статус</td><td>Жив</td></tr>
-                        </table>
-                    </div>
+                    <p>Обычный человек, оказавшийся в лабораторном комплексе по неизвестным причинам. Не обладает специальными навыками — полагается только на инстинкт выживания.</p>
+                    <p>Игрок управляет Колином на протяжении всей игры, проводя его через опасные зоны лаборатории. Главная угроза — контакт с латексными существами, ведущий к необратимой трансформации. Единственный союзник — латексный волк Puro.</p>
                 </div>
-                <div class="char-desc">
-                    <p>Чёрный латексный волк — один из ключевых персонажей игры. В отличие от других латексных существ, Puro обладает разумом, речью и дружелюбным характером. Становится проводником Колина, объясняя ему правила выживания в лаборатории.</p>
-                    <p>Уникальный экземпляр, сочетающий латексную природу с человеческим сознанием. Его происхождение и мотивы — одна из главных загадок игры. Puro помогает Колину добраться до выхода, жертвуя собой в одной из концовок.</p>
+            </article>
+
+            <article class="char-block">
+                <div class="char-visual">
+                    <img src="puro.jpg" alt="Puro">
                 </div>
-            </section>
-
-            <section id="latex" class="char-section">
-                <div class="char-header">
-                    <div class="char-photo">
-                        <img src="proton.jpg" alt="Латексные существа">
+                <div class="char-body">
+                    <h3>Puro</h3>
+                    <div class="char-tags">
+                        <span>Проводник</span>
+                        <span>Латексный волк</span>
                     </div>
-                    <div class="char-details">
-                        <h3>Латексные существа</h3>
-                        <table class="char-table">
-                            <tr><td>Роль</td><td>Антагонисты</td></tr>
-                            <tr><td>Вид</td><td>Латексные организмы</td></tr>
-                            <tr><td>Статус</td><td>Активны</td></tr>
-                        </table>
-                    </div>
+                    <p>Чёрный латексный волк — ключевой персонаж игры. В отличие от других латексных существ, Puro обладает разумом, речью и дружелюбным характером.</p>
+                    <p>Становится проводником Колина, объясняя правила выживания в лаборатории. Уникальный экземпляр, сочетающий латексную природу с человеческим сознанием. Его происхождение и мотивы — одна из главных загадок игры.</p>
                 </div>
-                <div class="char-desc">
-                    <p>Агрессивные латексные существа, населяющие лабораторию. Не обладают разумом и действуют инстинктивно — их единственная цель трансформировать любое живое существо в себе подобного. Представляют главную опасность для Колина.</p>
-                    <p>Бывают разных форм и размеров: от маленьких капель до крупных гуманоидных фигур. Белый латекс — наиболее распространённый тип.</p>
+            </article>
+
+            <article class="char-block">
+                <div class="char-visual">
+                    <img src="proton.jpg" alt="Латексные существа">
                 </div>
-            </section>
-
-            <!-- Лор -->
-            <section id="lore">
-                <h2>Лор</h2>
-                <p>Мир и история игры Changed.</p>
-            </section>
-
-            <section id="laboratory" class="lore-section">
-                <h3>Лаборатория</h3>
-                <p>Огромный подземный научный комплекс, где проводились эксперименты по созданию латексных организмов. Разделена на множество зон с различным уровнем опасности. После инцидента вышла из-под контроля — персонал погиб или был трансформирован.</p>
-            </section>
-
-            <section id="experiment" class="lore-section">
-                <h3>Эксперименты</h3>
-                <p>Учёные пытались создать идеальную форму жизни на основе латекса — субстанции, способной поглощать и трансформировать органику. Результаты вышли из-под контроля: лаборатория заполнилась агрессивными существами, а процесс трансформации оказался необратимым.</p>
-            </section>
-
-            <!-- Галерея -->
-            <section id="gallery">
-                <h2>Галерея</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item">
-                        <img src="Changed_logo.jpg" alt="Changed Logo">
-                        <span>Логотип игры</span>
+                <div class="char-body">
+                    <h3>Латексные существа</h3>
+                    <div class="char-tags">
+                        <span>Антагонисты</span>
+                        <span>Латекс</span>
                     </div>
-                    <div class="gallery-item">
-                        <img src="colin.jpg" alt="Колин">
-                        <span>Колин</span>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="puro.jpg" alt="Puro">
-                        <span>Puro</span>
-                    </div>
-                    <div class="gallery-item">
-                        <img src="proton.jpg" alt="Латекс">
-                        <span>Латексное существо</span>
-                    </div>
+                    <p>Агрессивные латексные существа, населяющие лабораторию. Не обладают разумом и действуют инстинктивно — их единственная цель трансформировать любое живое существо.</p>
+                    <p>Бывают разных форм и размеров: от маленьких капель до крупных гуманоидных фигур. Белый латекс — наиболее распространённый тип. Представляют главную опасность для Колина.</p>
                 </div>
-            </section>
+            </article>
+        </section>
 
-            <footer>
-                <p>Changed Wiki — фан-сайт. Changed © DragonSnow/Latte.</p>
-            </footer>
-        </main>
-    </div>
+        <section id="lore" class="section">
+            <div class="section-label">03 — Лор</div>
+            <h2>Мир игры</h2>
+
+            <div class="lore-grid">
+                <div class="lore-card">
+                    <h3>Лаборатория</h3>
+                    <p>Огромный подземный научный комплекс, где проводились эксперименты по созданию латексных организмов. Разделена на множество зон с различным уровнем опасности. После инцидента вышла из-под контроля — персонал погиб или был трансформирован.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Латекс</h3>
+                    <p>Живая субстанция, способная поглощать и трансформировать органические существа. При контакте с человеком начинает процесс ассимиляции, полностью превращая жертву в латексное существо. Процесс необратим.</p>
+                </div>
+                <div class="lore-card">
+                    <h3>Эксперименты</h3>
+                    <p>Учёные пытались создать идеальную форму жизни на основе латекса. Результаты вышли из-под контроля: лаборатория заполнилась агрессивными существами, а процесс трансформации оказался необратимым.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <div class="section-label">04 — Галерея</div>
+            <h2>Изображения</h2>
+            <div class="gallery-grid">
+                <figure class="gallery-item">
+                    <img src="Changed_logo.jpg" alt="Changed Logo">
+                    <figcaption>Логотип игры</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="colin.jpg" alt="Колин">
+                    <figcaption>Колин</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="puro.jpg" alt="Puro">
+                    <figcaption>Puro</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="proton.jpg" alt="Латекс">
+                    <figcaption>Латексное существо</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Changed Fan Site</span>
+            <span>Changed © DragonSnow / Latte</span>
+        </div>
+    </footer>
 
     <script>
-        // Плавный скролл и активная ссылка
-        document.querySelectorAll('.nav-link').forEach(link => {
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
             link.addEventListener('click', function(e) {
-                e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
+                    e.preventDefault();
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
-        // Подсветка активной секции при скролле
-        const sections = document.querySelectorAll('section[id]');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const top = section.offsetTop - 100;
-                if (scrollY >= top) {
-                    current = section.getAttribute('id');
-                }
-            });
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
                 }
             });
         });
