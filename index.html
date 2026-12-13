@@ -1,124 +1,190 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Changed</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-</head>
-<body>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<!-- Верхняя панель как в игре -->
-<div class="game-topbar">
-    <div class="topbar-left">
-        <span class="topbar-title">CHANGED</span>
-    </div>
-    <div class="topbar-center">
-        <div class="warning-stripe"></div>
-        <div class="monitor-screen">
-            <div class="monitor-content">
-                <span class="monitor-text">SUBJECT: COLIN</span>
-                <span class="monitor-text">STATUS: ACTIVE</span>
-            </div>
-        </div>
-        <div class="monitor-screen">
-            <div class="monitor-content">
-                <span class="monitor-text">SECTOR: LAB-07</span>
-                <span class="monitor-text">THREAT: HIGH</span>
-            </div>
-        </div>
-        <div class="warning-stripe"></div>
-    </div>
-    <div class="topbar-right">
-        <div class="mini-icon"></div>
-    </div>
-</div>
+body {
+    background: #000;
+    overflow-x: hidden;
+    font-family: 'Press Start 2P', monospace;
+}
 
-<!-- Hero секция -->
-<section class="hero">
-    <div class="hero-floor"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-        <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
-        <p class="hero-text">Выбирайся. Не поддавайся. Выживай.</p>
-        <div class="hero-puddles">
-            <div class="puddle"></div>
-            <div class="puddle puddle-2"></div>
-            <div class="puddle puddle-3"></div>
-        </div>
-    </div>
-</section>
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+.menu-screen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-<!-- About -->
-<section class="section" id="about">
-    <div class="section-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ СИСТЕМА ]</span>
-        </div>
-        <div class="about-layout">
-            <div class="about-text">
-                <p class="pixel-text">Ты просыпаешься в заброшенной лаборатории.</p>
-                <p class="pixel-text">Вокруг — ржавые стены и странная жидкость.</p>
-                <p class="pixel-text">Она живая. Она разумная.</p>
-                <p class="pixel-text">Она хочет тебя изменить.</p>
-                <br>
-                <p class="pixel-text highlight">Каждый шаг — выбор.</p>
-                <p class="pixel-text highlight">Каждый контакт — угроза.</p>
-            </div>
-            <div class="about-img">
-                <img src="colin.jpg" alt="Colin">
-            </div>
-        </div>
-    </div>
-</section>
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    z-index: 0;
+}
 
-<!-- Characters -->
-<section class="section section-alt" id="characters">
-    <div class="section-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ СУЩНОСТИ ]</span>
-        </div>
-        <div class="char-layout">
-            <div class="char-block">
-                <div class="char-img-box">
-                    <img src="puro.jpg" alt="Puro">
-                </div>
-                <div class="char-name">PURO</div>
-                <div class="char-desc">Белый латекс. Разумный. Одинокий.</div>
-            </div>
-            <div class="char-block">
-                <div class="char-img-box">
-                    <img src="proton.jpg" alt="Proton">
-                </div>
-                <div class="char-name">PROTON</div>
-                <div class="char-desc">Чёрный латекс. Агрессивный. Молчаливый.</div>
-            </div>
-        </div>
-    </div>
-</section>
+.logo {
+    position: absolute;
+    top: 15%;
+    right: 10%;
+    width: 35%;
+    max-width: 500px;
+    z-index: 1;
+    image-rendering: pixelated;
+}
 
-<!-- Download -->
-<section class="section" id="download">
-    <div class="section-border download-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ ЗАГРУЗКА ]</span>
-        </div>
-        <div class="download-content">
-            <p class="pixel-text">Получить доступ к системе...</p>
-            <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-download">
-                ▶ СКАЧАТЬ В STEAM
-            </a>
-            <p class="pixel-text small">Бесплатно. Steam.</p>
-        </div>
-    </div>
-</section>
+/* ===== МЕНЮ КНОПОК ===== */
+.menu-box {
+    position: absolute;
+    right: 12%;
+    top: 45%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: #555;
+    border: 2px solid #888;
+    padding: 4px;
+    width: 280px;
+}
 
-<!-- Footer -->
-<footer class="footer">
-    <div class="warning-stripe-full"></div>
-    <p class="pixel-text small">CHANGED © DragonSnow | Фан-сайт</p>
-</footer>
+.menu-btn {
+    display: block;
+    padding: 10px 16px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    color: #fff;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.05s;
+    letter-spacing: 1px;
+}
 
-</body>
-</html>
+.menu-btn:hover,
+.menu-btn.selected {
+    background: #888;
+}
+
+.menu-btn.selected {
+    background: #999;
+}
+
+/* ===== ИНФО-СЕКЦИИ ===== */
+.info-section {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-section:target {
+    display: flex;
+}
+
+.info-box {
+    background: #555;
+    border: 3px solid #888;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    position: relative;
+    color: #fff;
+}
+
+.info-box h2 {
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    border-bottom: 2px solid #888;
+    padding-bottom: 10px;
+}
+
+.info-box p {
+    font-size: 9px;
+    line-height: 2.5;
+    margin-bottom: 10px;
+}
+
+.info-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.info-close:hover {
+    color: #ff4444;
+}
+
+/* Персонажи */
+.char-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.char-item {
+    text-align: center;
+}
+
+.char-item img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 3px solid #888;
+    image-rendering: pixelated;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.char-item span {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .logo {
+        width: 60%;
+        top: 10%;
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .menu-box {
+        right: 50%;
+        transform: translateX(50%);
+        top: 55%;
+        width: 240px;
+    }
+
+    .menu-btn {
+        font-size: 9px;
+        padding: 8px 12px;
+    }
+}
