@@ -13,75 +13,114 @@
     <!-- Фон -->
     <img src="132807.png" class="bg-image" alt="">
 
-    <!-- Логотип -->
-    <img src="Changed_logo.jpg" class="logo" alt="Changed">
-
     <!-- Меню -->
     <div class="menu-box">
-        <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="menu-btn selected">
+        <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="menu-btn selected" data-ru="СКАЧАТЬ" data-en="DOWNLOAD">
             СКАЧАТЬ
         </a>
-        <a href="#about" class="menu-btn">
+        <a href="#about" class="menu-btn" data-ru="ОБ ИГРЕ" data-en="ABOUT">
             ОБ ИГРЕ
         </a>
-        <a href="#characters" class="menu-btn">
+        <a href="#characters" class="menu-btn" data-ru="ПЕРСОНАЖИ" data-en="CHARACTERS">
             ПЕРСОНАЖИ
         </a>
-        <a href="#" class="menu-btn">
-            РУССКИЙ
-        </a>
-        <a href="https://changed.fandom.com/wiki/Changed_Wiki" target="_blank" class="menu-btn">
+        <button class="menu-btn lang-btn" id="langToggle" data-ru="ENGLISH" data-en="РУССКИЙ">
+            ENGLISH
+        </button>
+        <a href="https://changed.fandom.com/wiki/Changed_Wiki" target="_blank" class="menu-btn" data-ru="Changed-Wiki" data-en="Changed-Wiki">
             Changed-Wiki
         </a>
-        <a href="#guide" class="menu-btn">
+        <a href="#guide" class="menu-btn" data-ru="руководство" data-en="guide">
             руководство
         </a>
     </div>
 </div>
 
-<!-- Секции (скрыты, появляются при клике) -->
+<!-- ОБ ИГРЕ -->
 <section id="about" class="info-section">
     <div class="info-box">
         <span class="info-close" onclick="document.getElementById('about').style.display='none'">✕</span>
-        <h2>ОБ ИГРЕ</h2>
-        <p>Changed — инди-игра 2018 года, созданная DragonSnow.</p>
-        <p>Жанр: головоломка / приключение.</p>
-        <p>Платформы: Windows (Steam).</p>
-        <p>Цена: Бесплатно.</p>
+        <h2 data-ru="ОБ ИГРЕ" data-en="ABOUT">ОБ ИГРЕ</h2>
+        <div class="info-content">
+            <p data-ru="Changed — инди-игра в жанре головоломки/приключения, созданная китайским разработчиком DragonSnow (兽屋之龙)." data-en="Changed is an indie puzzle/adventure game created by Chinese developer DragonSnow.">
+                Changed — инди-игра в жанре головоломки/приключения, созданная китайским разработчиком DragonSnow (兽屋之龙).
+            </p>
+            <p data-ru="Релиз: 4 апреля 2018 года." data-en="Release: April 4, 2018.">Релиз: 4 апреля 2018 года.</p>
+            <p data-ru="Платформа: Windows (Steam)." data-en="Platform: Windows (Steam).">Платформа: Windows (Steam).</p>
+            <p data-ru="Цена: Бесплатно." data-en="Price: Free.">Цена: Бесплатно.</p>
+            <p data-ru="Движок: GameMaker Studio." data-en="Engine: GameMaker Studio.">Движок: GameMaker Studio.</p>
+            <p data-ru="Жанр: Головоломка, приключение, survival horror." data-en="Genre: Puzzle, adventure, survival horror.">Жанр: Головоломка, приключение, survival horror.</p>
+            <p data-ru="Сюжет: Главный герой Колин просыпается в заброшенной лаборатории, полной разумных латексных существ. Его цель — найти выход, не поддавшись трансформации." data-en="Plot: The protagonist Colin wakes up in an abandoned laboratory full of sentient latex creatures. His goal is to find a way out without being transformed.">
+                Сюжет: Главный герой Колин просыпается в заброшенной лаборатории, полной разумных латексных существ. Его цель — найти выход, не поддавшись трансформации.
+            </p>
+        </div>
     </div>
 </section>
 
+<!-- ПЕРСОНАЖИ -->
 <section id="characters" class="info-section">
     <div class="info-box">
         <span class="info-close" onclick="document.getElementById('characters').style.display='none'">✕</span>
-        <h2>ПЕРСОНАЖИ</h2>
+        <h2 data-ru="ПЕРСОНАЖИ" data-en="CHARACTERS">ПЕРСОНАЖИ</h2>
         <div class="char-row">
             <div class="char-item">
                 <img src="colin.jpg" alt="Colin">
-                <span>COLIN</span>
+                <span data-ru="КОЛИН" data-en="COLIN">КОЛИН</span>
+                <p class="char-desc" data-ru="Главный герой. Студент, запертый в лаборатории." data-en="Main protagonist. A student trapped in the lab.">Главный герой. Студент, запертый в лаборатории.</p>
             </div>
             <div class="char-item">
                 <img src="puro.jpg" alt="Puro">
-                <span>PURO</span>
+                <span data-ru="ПУРО" data-en="PURO">ПУРО</span>
+                <p class="char-desc" data-ru="Белый латексный волк. Разумный, дружелюбный." data-en="White latex wolf. Intelligent and friendly.">Белый латексный волк. Разумный, дружелюбный.</p>
             </div>
             <div class="char-item">
                 <img src="proton.jpg" alt="Proton">
-                <span>PROTON</span>
+                <span data-ru="ПРОТОН" data-en="PROTON">ПРОТОН</span>
+                <p class="char-desc" data-ru="Чёрный латексный волк. Агрессивный, опасный." data-en="Black latex wolf. Aggressive and dangerous.">Чёрный латексный волк. Агрессивный, опасный.</p>
             </div>
         </div>
     </div>
 </section>
 
+<!-- РУКОВОДСТВО -->
 <section id="guide" class="info-section">
     <div class="info-box">
         <span class="info-close" onclick="document.getElementById('guide').style.display='none'">✕</span>
-        <h2>РУКОВОДСТВО</h2>
-        <p>WASD — движение</p>
-        <p>Пробел — взаимодействие</p>
-        <p>Избегай луж. Не трогай латекс.</p>
-        <p>Иди вперёд. Найди выход.</p>
+        <h2 data-ru="РУКОВОДСТВО" data-en="GUIDE">РУКОВОДСТВО</h2>
+        <div class="info-content">
+            <h3 data-ru="УПРАВЛЕНИЕ:" data-en="CONTROLS:">УПРАВЛЕНИЕ:</h3>
+            <p data-ru="↑ ↓ ← → (стрелочки) — движение" data-en="↑ ↓ ← → (arrow keys) — movement">↑ ↓ ← → (стрелочки) — движение</p>
+            <p data-ru="Z / Enter — взаимодействие / подтверждение" data-en="Z / Enter — interact / confirm">Z / Enter — взаимодействие / подтверждение</p>
+            <p data-ru="X / Shift — отмена / назад" data-en="X / Shift — cancel / back">X / Shift — отмена / назад</p>
+            <br>
+            <h3 data-ru="СОВЕТЫ:" data-en="TIPS:">СОВЕТЫ:</h3>
+            <p data-ru="• Избегай луж чёрного латекса — мгновенная трансформация" data-en="• Avoid black latex puddles — instant transformation">• Избегай луж чёрного латекса — мгновенная трансформация</p>
+            <p data-ru="• Белый латекс менее опасен, но всё равно угроза" data-en="• White latex is less dangerous but still a threat">• Белый латекс менее опасен, но всё равно угроза</p>
+            <p data-ru="• Сохраняйся у компьютеров (зелёные экраны)" data-en="• Save at computers (green screens)">• Сохраняйся у компьютеров (зелёные экраны)</p>
+            <p data-ru="• У Пуро можно попросить помощь — он укажет путь" data-en="• You can ask Puro for help — he will show the way">• У Пуро можно попросить помощь — он укажет путь</p>
+            <p data-ru="• В игре несколько концовок" data-en="• The game has multiple endings">• В игре несколько концовок</p>
+        </div>
     </div>
 </section>
+
+<script>
+    // Переключатель языка
+    let currentLang = 'ru';
+    const langBtn = document.getElementById('langToggle');
+
+    langBtn.addEventListener('click', function() {
+        currentLang = currentLang === 'ru' ? 'en' : 'ru';
+        document.documentElement.lang = currentLang;
+
+        // Меняем текст всех элементов с data-ru/data-en
+        document.querySelectorAll('[data-ru][data-en]').forEach(el => {
+            el.textContent = el.getAttribute('data-' + currentLang);
+        });
+
+        // Обновляем саму кнопку языка
+        this.textContent = this.getAttribute('data-' + currentLang);
+    });
+</script>
 
 </body>
 </html>
