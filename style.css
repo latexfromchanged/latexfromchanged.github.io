@@ -1,124 +1,367 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Changed</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-</head>
-<body>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-<!-- Верхняя панель как в игре -->
-<div class="game-topbar">
-    <div class="topbar-left">
-        <span class="topbar-title">CHANGED</span>
-    </div>
-    <div class="topbar-center">
-        <div class="warning-stripe"></div>
-        <div class="monitor-screen">
-            <div class="monitor-content">
-                <span class="monitor-text">SUBJECT: COLIN</span>
-                <span class="monitor-text">STATUS: ACTIVE</span>
-            </div>
-        </div>
-        <div class="monitor-screen">
-            <div class="monitor-content">
-                <span class="monitor-text">SECTOR: LAB-07</span>
-                <span class="monitor-text">THREAT: HIGH</span>
-            </div>
-        </div>
-        <div class="warning-stripe"></div>
-    </div>
-    <div class="topbar-right">
-        <div class="mini-icon"></div>
-    </div>
-</div>
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: #c8d8e8;
+    color: #1a1a1a;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
 
-<!-- Hero секция -->
-<section class="hero">
-    <div class="hero-floor"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-        <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
-        <p class="hero-text">Выбирайся. Не поддавайся. Выживай.</p>
-        <div class="hero-puddles">
-            <div class="puddle"></div>
-            <div class="puddle puddle-2"></div>
-            <div class="puddle puddle-3"></div>
-        </div>
-    </div>
-</section>
+/* ===== TOP BAR (как в игре) ===== */
+.game-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 4px solid #1a1a1a;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-<!-- About -->
-<section class="section" id="about">
-    <div class="section-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ СИСТЕМА ]</span>
-        </div>
-        <div class="about-layout">
-            <div class="about-text">
-                <p class="pixel-text">Ты просыпаешься в заброшенной лаборатории.</p>
-                <p class="pixel-text">Вокруг — ржавые стены и странная жидкость.</p>
-                <p class="pixel-text">Она живая. Она разумная.</p>
-                <p class="pixel-text">Она хочет тебя изменить.</p>
-                <br>
-                <p class="pixel-text highlight">Каждый шаг — выбор.</p>
-                <p class="pixel-text highlight">Каждый контакт — угроза.</p>
-            </div>
-            <div class="about-img">
-                <img src="colin.jpg" alt="Colin">
-            </div>
-        </div>
-    </div>
-</section>
+.topbar-left {
+    background: #e03030;
+    padding: 12px 20px;
+    border-right: 4px solid #1a1a1a;
+}
 
-<!-- Characters -->
-<section class="section section-alt" id="characters">
-    <div class="section-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ СУЩНОСТИ ]</span>
-        </div>
-        <div class="char-layout">
-            <div class="char-block">
-                <div class="char-img-box">
-                    <img src="puro.jpg" alt="Puro">
-                </div>
-                <div class="char-name">PURO</div>
-                <div class="char-desc">Белый латекс. Разумный. Одинокий.</div>
-            </div>
-            <div class="char-block">
-                <div class="char-img-box">
-                    <img src="proton.jpg" alt="Proton">
-                </div>
-                <div class="char-name">PROTON</div>
-                <div class="char-desc">Чёрный латекс. Агрессивный. Молчаливый.</div>
-            </div>
-        </div>
-    </div>
-</section>
+.topbar-title {
+    font-size: 14px;
+    color: #fff;
+    letter-spacing: 2px;
+}
 
-<!-- Download -->
-<section class="section" id="download">
-    <div class="section-border download-border">
-        <div class="section-header">
-            <span class="pixel-tag">[ ЗАГРУЗКА ]</span>
-        </div>
-        <div class="download-content">
-            <p class="pixel-text">Получить доступ к системе...</p>
-            <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-download">
-                ▶ СКАЧАТЬ В STEAM
-            </a>
-            <p class="pixel-text small">Бесплатно. Steam.</p>
-        </div>
-    </div>
-</section>
+.topbar-center {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
 
-<!-- Footer -->
-<footer class="footer">
-    <div class="warning-stripe-full"></div>
-    <p class="pixel-text small">CHANGED © DragonSnow | Фан-сайт</p>
-</footer>
+.warning-stripe {
+    width: 120px;
+    height: 40px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #f0c020,
+        #f0c020 8px,
+        #1a1a1a 8px,
+        #1a1a1a 16px
+    );
+    border: 2px solid #1a1a1a;
+}
 
-</body>
-</html>
+.monitor-screen {
+    background: #fff;
+    border: 3px solid #1a1a1a;
+    margin: 0 10px;
+    padding: 8px 12px;
+    flex: 1;
+    max-width: 200px;
+}
+
+.monitor-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.monitor-text {
+    font-size: 7px;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+
+.topbar-right {
+    padding: 10px 20px;
+}
+
+.mini-icon {
+    width: 30px;
+    height: 30px;
+    background: #e03030;
+    border: 2px solid #1a1a1a;
+}
+
+/* ===== HERO ===== */
+.hero {
+    position: relative;
+    min-height: 70vh;
+    background: #7ab8d4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 4px solid #1a1a1a;
+}
+
+.hero-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: #5a9ab8;
+}
+
+.hero-grid {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    background: 
+        linear-gradient(90deg, #1a1a1a 1px, transparent 1px),
+        linear-gradient(0deg, #1a1a1a 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-color: #d0d8e0;
+    opacity: 0.5;
+}
+
+.hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+}
+
+.hero-logo {
+    max-width: 350px;
+    width: 80%;
+    border: 4px solid #1a1a1a;
+    background: #fff;
+    padding: 10px;
+    image-rendering: pixelated;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 10px;
+    line-height: 2;
+    color: #1a1a1a;
+    background: #fff;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 3px solid #1a1a1a;
+    margin-bottom: 20px;
+}
+
+/* Puddles */
+.hero-puddles {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 30px;
+}
+
+.puddle {
+    position: absolute;
+    background: #4a8aaa;
+    border: 2px solid #2a6a8a;
+    border-radius: 50%;
+    opacity: 0.6;
+}
+
+.puddle:nth-child(1) {
+    width: 80px;
+    height: 20px;
+    left: 10%;
+    bottom: 0;
+}
+
+.puddle-2 {
+    width: 120px;
+    height: 25px;
+    left: 40%;
+    bottom: 5px;
+}
+
+.puddle-3 {
+    width: 60px;
+    height: 15px;
+    left: 75%;
+    bottom: 0;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    padding: 40px 20px;
+    background: #c8d8e8;
+}
+
+.section-alt {
+    background: #b8c8d8;
+}
+
+.section-border {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 4px solid #1a1a1a;
+    background: #fff;
+    padding: 30px;
+}
+
+.section-header {
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #1a1a1a;
+}
+
+.pixel-tag {
+    font-size: 12px;
+    color: #1a1a1a;
+    letter-spacing: 2px;
+}
+
+/* About */
+.about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.pixel-text {
+    font-size: 9px;
+    line-height: 2.2;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.pixel-text.highlight {
+    color: #e03030;
+}
+
+.pixel-text.small {
+    font-size: 7px;
+}
+
+.about-img img {
+    width: 100%;
+    border: 4px solid #1a1a1a;
+    image-rendering: pixelated;
+    background: #7ab8d4;
+}
+
+/* Characters */
+.char-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.char-block {
+    text-align: center;
+}
+
+.char-img-box {
+    border: 4px solid #1a1a1a;
+    margin-bottom: 15px;
+    overflow: hidden;
+    background: #7ab8d4;
+}
+
+.char-img-box img {
+    width: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.char-name {
+    font-size: 12px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.char-desc {
+    font-size: 8px;
+    line-height: 2;
+    color: #555;
+}
+
+/* Download */
+.download-border {
+    text-align: center;
+}
+
+.download-content {
+    padding: 20px 0;
+}
+
+.btn-download {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 15px 30px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #fff;
+    background: #1a1a1a;
+    border: 4px solid #1a1a1a;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.1s;
+    cursor: pointer;
+}
+
+.btn-download:hover {
+    background: #e03030;
+    border-color: #e03030;
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #1a1a1a;
+}
+
+.btn-download:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #c8d8e8;
+}
+
+.warning-stripe-full {
+    height: 20px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #f0c020,
+        #f0c020 6px,
+        #1a1a1a 6px,
+        #1a1a1a 12px
+    );
+    margin-bottom: 15px;
+    border: 2px solid #1a1a1a;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .topbar-center {
+        display: none;
+    }
+    
+    .about-layout,
+    .char-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-logo {
+        max-width: 250px;
+    }
+    
+    .hero-text {
+        font-size: 8px;
+    }
+    
+    .section-border {
+        padding: 20px;
+    }
+}
