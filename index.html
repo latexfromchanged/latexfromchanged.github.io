@@ -5,130 +5,119 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Changed</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- Scanline overlay -->
-<div class="scanlines"></div>
-<div class="noise"></div>
-
-<!-- Navigation -->
-<nav class="topnav">
-    <div class="nav-inner">
-        <span class="nav-logo">CHANGED</span>
-        <div class="nav-links">
-            <a href="#about">СИСТЕМА</a>
-            <a href="#characters">СУЩНОСТИ</a>
-            <a href="#download">ЗАГРУЗКА</a>
-        </div>
+<!-- Верхняя панель как в игре -->
+<div class="game-topbar">
+    <div class="topbar-left">
+        <span class="topbar-title">CHANGED</span>
     </div>
-</nav>
+    <div class="topbar-center">
+        <div class="warning-stripe"></div>
+        <div class="monitor-screen">
+            <div class="monitor-content">
+                <span class="monitor-text">SUBJECT: COLIN</span>
+                <span class="monitor-text">STATUS: ACTIVE</span>
+            </div>
+        </div>
+        <div class="monitor-screen">
+            <div class="monitor-content">
+                <span class="monitor-text">SECTOR: LAB-07</span>
+                <span class="monitor-text">THREAT: HIGH</span>
+            </div>
+        </div>
+        <div class="warning-stripe"></div>
+    </div>
+    <div class="topbar-right">
+        <div class="mini-icon"></div>
+    </div>
+</div>
 
-<!-- Hero -->
-<header class="hero">
-    <div class="hero-bg"></div>
+<!-- Hero секция -->
+<section class="hero">
+    <div class="hero-floor"></div>
+    <div class="hero-grid"></div>
     <div class="hero-content">
         <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
-        <p class="hero-tagline">СИСТЕМА НЕ СТАБИЛЬНА. ВЫХОД НЕ НАЙДЕН.</p>
-        <p class="hero-sub">Выбирайся. Не поддавайся. Выживай.</p>
-        <a href="#download" class="btn-primary">▶ ИНИЦИАЛИЗИРОВАТЬ</a>
+        <p class="hero-text">Выбирайся. Не поддавайся. Выживай.</p>
+        <div class="hero-puddles">
+            <div class="puddle"></div>
+            <div class="puddle puddle-2"></div>
+            <div class="puddle puddle-3"></div>
+        </div>
     </div>
-</header>
+</section>
 
 <!-- About -->
-<section id="about" class="section">
-    <div class="section-header">
-        <span class="section-tag">// СИСТЕМА</span>
-        <h2>ПРОТОКОЛ НАБЛЮДЕНИЯ</h2>
-    </div>
-    <div class="about-grid">
-        <div class="about-text">
-            <p>Ты просыпаешься в заброшенной лаборатории. Вокруг — только пустота, ржавые стены и странная жидкость, покрывающая всё.</p>
-            <p>Она живая. Она разумная. И она хочет тебя изменить.</p>
-            <p>Каждый шаг — выбор. Каждый контакт — угроза. Единственный путь — вперёд.</p>
+<section class="section" id="about">
+    <div class="section-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ СИСТЕМА ]</span>
         </div>
-        <div class="about-terminal">
-            <div class="terminal-header">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-                <span class="terminal-title">system_log.txt</span>
+        <div class="about-layout">
+            <div class="about-text">
+                <p class="pixel-text">Ты просыпаешься в заброшенной лаборатории.</p>
+                <p class="pixel-text">Вокруг — ржавые стены и странная жидкость.</p>
+                <p class="pixel-text">Она живая. Она разумная.</p>
+                <p class="pixel-text">Она хочет тебя изменить.</p>
+                <br>
+                <p class="pixel-text highlight">Каждый шаг — выбор.</p>
+                <p class="pixel-text highlight">Каждый контакт — угроза.</p>
             </div>
-            <div class="terminal-body">
-                <p>> [00:00:01] SUBJECT: Colin</p>
-                <p>> [00:00:01] STATUS: Containment breach</p>
-                <p>> [00:00:02] WARNING: Latex entities detected</p>
-                <p>> [00:00:03] PROTOCOL: Assimilation sequence</p>
-                <p>> [00:00:04] ...</p>
-                <p class="blink">>> CONNECTION LOST_</p>
+            <div class="about-img">
+                <img src="colin.jpg" alt="Colin">
             </div>
         </div>
     </div>
 </section>
 
 <!-- Characters -->
-<section id="characters" class="section section-dark">
-    <div class="section-header">
-        <span class="section-tag">// СУЩНОСТИ</span>
-        <h2>ОБНАРУЖЕНЫЕ ОБЪЕКТЫ</h2>
-    </div>
-    <div class="characters-grid">
-        <div class="char-card">
-            <div class="char-img-wrap">
-                <img src="colin.jpg" alt="Colin">
-                <div class="char-overlay"></div>
-            </div>
-            <div class="char-info">
-                <h3>COLIN</h3>
-                <span class="char-class">SUBJECT // HUMAN</span>
-                <p>Студент колледжа. Заперт в лаборатории против воли. Единственный, кто ещё не изменился.</p>
-            </div>
+<section class="section section-alt" id="characters">
+    <div class="section-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ СУЩНОСТИ ]</span>
         </div>
-        <div class="char-card">
-            <div class="char-img-wrap">
-                <img src="puro.jpg" alt="Puro">
-                <div class="char-overlay overlay-purple"></div>
+        <div class="char-layout">
+            <div class="char-block">
+                <div class="char-img-box">
+                    <img src="puro.jpg" alt="Puro">
+                </div>
+                <div class="char-name">PURO</div>
+                <div class="char-desc">Белый латекс. Разумный. Одинокий.</div>
             </div>
-            <div class="char-info">
-                <h3>PURO</h3>
-                <span class="char-class">ENTITY // WHITE LATEX</span>
-                <p>Латексный волк. Разумный. Одинокий. Говорит на обломках языка тех, кого поглотил.</p>
-            </div>
-        </div>
-        <div class="char-card">
-            <div class="char-img-wrap">
-                <img src="proton.jpg" alt="Proton">
-                <div class="char-overlay overlay-dark"></div>
-            </div>
-            <div class="char-info">
-                <h3>PROTON</h3>
-                <span class="char-class">ENTITY // BLACK LATEX</span>
-                <p>Тёмный волк. Агрессивен. Не говорит. Не просит. Забирает.</p>
+            <div class="char-block">
+                <div class="char-img-box">
+                    <img src="proton.jpg" alt="Proton">
+                </div>
+                <div class="char-name">PROTON</div>
+                <div class="char-desc">Чёрный латекс. Агрессивный. Молчаливый.</div>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Download -->
-<section id="download" class="section">
-    <div class="download-box">
-        <h2>ПОЛУЧИТЬ ДОСТУП</h2>
-        <p>Оригинальная игра. Бесплатно. Steam.</p>
-        <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-steam">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10 5.52 0 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-            СКАЧАТЬ В STEAM
-        </a>
-        <p class="download-note">⚠ Содержит контент для взрослых</p>
+<section class="section" id="download">
+    <div class="section-border download-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ ЗАГРУЗКА ]</span>
+        </div>
+        <div class="download-content">
+            <p class="pixel-text">Получить доступ к системе...</p>
+            <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-download">
+                ▶ СКАЧАТЬ В STEAM
+            </a>
+            <p class="pixel-text small">Бесплатно. Steam.</p>
+        </div>
     </div>
 </section>
 
 <!-- Footer -->
 <footer class="footer">
-    <p>CHANGED © DragonSnow | Фан-сайт | Не аффилирован с автором</p>
-    <p class="footer-id">SESSION_ID: 7f3a2c91 | STATUS: ACTIVE</p>
+    <div class="warning-stripe-full"></div>
+    <p class="pixel-text small">CHANGED © DragonSnow | Фан-сайт</p>
 </footer>
 
 </body>
