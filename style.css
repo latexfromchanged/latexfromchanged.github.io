@@ -1,470 +1,124 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changed</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
 
-:root {
-    --bg-primary: #0a0a0c;
-    --bg-secondary: #12121a;
-    --bg-card: #1a1a24;
-    --accent-purple: #7b3fa0;
-    --accent-dark: #4a1a6b;
-    --text-primary: #e0e0e0;
-    --text-dim: #888;
-    --danger: #ff3333;
-    --border: #2a2a3a;
-}
+<!-- Верхняя панель как в игре -->
+<div class="game-topbar">
+    <div class="topbar-left">
+        <span class="topbar-title">CHANGED</span>
+    </div>
+    <div class="topbar-center">
+        <div class="warning-stripe"></div>
+        <div class="monitor-screen">
+            <div class="monitor-content">
+                <span class="monitor-text">SUBJECT: COLIN</span>
+                <span class="monitor-text">STATUS: ACTIVE</span>
+            </div>
+        </div>
+        <div class="monitor-screen">
+            <div class="monitor-content">
+                <span class="monitor-text">SECTOR: LAB-07</span>
+                <span class="monitor-text">THREAT: HIGH</span>
+            </div>
+        </div>
+        <div class="warning-stripe"></div>
+    </div>
+    <div class="topbar-right">
+        <div class="mini-icon"></div>
+    </div>
+</div>
 
-body {
-    font-family: 'Rajdhani', sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    line-height: 1.6;
-}
+<!-- Hero секция -->
+<section class="hero">
+    <div class="hero-floor"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+        <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
+        <p class="hero-text">Выбирайся. Не поддавайся. Выживай.</p>
+        <div class="hero-puddles">
+            <div class="puddle"></div>
+            <div class="puddle puddle-2"></div>
+            <div class="puddle puddle-3"></div>
+        </div>
+    </div>
+</section>
 
-/* Scanlines effect */
-.scanlines {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.03) 2px,
-        rgba(0, 0, 0, 0.03) 4px
-    );
-}
+<!-- About -->
+<section class="section" id="about">
+    <div class="section-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ СИСТЕМА ]</span>
+        </div>
+        <div class="about-layout">
+            <div class="about-text">
+                <p class="pixel-text">Ты просыпаешься в заброшенной лаборатории.</p>
+                <p class="pixel-text">Вокруг — ржавые стены и странная жидкость.</p>
+                <p class="pixel-text">Она живая. Она разумная.</p>
+                <p class="pixel-text">Она хочет тебя изменить.</p>
+                <br>
+                <p class="pixel-text highlight">Каждый шаг — выбор.</p>
+                <p class="pixel-text highlight">Каждый контакт — угроза.</p>
+            </div>
+            <div class="about-img">
+                <img src="colin.jpg" alt="Colin">
+            </div>
+        </div>
+    </div>
+</section>
 
-.noise {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9998;
-    opacity: 0.02;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-}
+<!-- Characters -->
+<section class="section section-alt" id="characters">
+    <div class="section-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ СУЩНОСТИ ]</span>
+        </div>
+        <div class="char-layout">
+            <div class="char-block">
+                <div class="char-img-box">
+                    <img src="puro.jpg" alt="Puro">
+                </div>
+                <div class="char-name">PURO</div>
+                <div class="char-desc">Белый латекс. Разумный. Одинокий.</div>
+            </div>
+            <div class="char-block">
+                <div class="char-img-box">
+                    <img src="proton.jpg" alt="Proton">
+                </div>
+                <div class="char-name">PROTON</div>
+                <div class="char-desc">Чёрный латекс. Агрессивный. Молчаливый.</div>
+            </div>
+        </div>
+    </div>
+</section>
 
-/* Navigation */
-.topnav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    background: rgba(10, 10, 12, 0.95);
-    border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-}
+<!-- Download -->
+<section class="section" id="download">
+    <div class="section-border download-border">
+        <div class="section-header">
+            <span class="pixel-tag">[ ЗАГРУЗКА ]</span>
+        </div>
+        <div class="download-content">
+            <p class="pixel-text">Получить доступ к системе...</p>
+            <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-download">
+                ▶ СКАЧАТЬ В STEAM
+            </a>
+            <p class="pixel-text small">Бесплатно. Steam.</p>
+        </div>
+    </div>
+</section>
 
-.nav-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+<!-- Footer -->
+<footer class="footer">
+    <div class="warning-stripe-full"></div>
+    <p class="pixel-text small">CHANGED © DragonSnow | Фан-сайт</p>
+</footer>
 
-.nav-logo {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 1.2rem;
-    color: var(--accent-purple);
-    letter-spacing: 4px;
-}
-
-.nav-links a {
-    color: var(--text-dim);
-    text-decoration: none;
-    margin-left: 30px;
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover {
-    color: var(--accent-purple);
-}
-
-/* Hero */
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    background: radial-gradient(ellipse at center bottom, #1a0a2e 0%, var(--bg-primary) 70%);
-}
-
-.hero-bg {
-    position: absolute;
-    inset: 0;
-    background: 
-        linear-gradient(180deg, transparent 0%, rgba(123, 63, 160, 0.05) 50%, transparent 100%),
-        repeating-linear-gradient(
-            90deg,
-            transparent,
-            transparent 100px,
-            rgba(123, 63, 160, 0.02) 100px,
-            rgba(123, 63, 160, 0.02) 101px
-        );
-}
-
-.hero-content {
-    text-align: center;
-    position: relative;
-    z-index: 2;
-    padding: 20px;
-}
-
-.hero-logo {
-    max-width: 400px;
-    width: 80%;
-    margin-bottom: 30px;
-    filter: drop-shadow(0 0 20px rgba(123, 63, 160, 0.3));
-}
-
-.hero-tagline {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 1rem;
-    color: var(--danger);
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-    animation: flicker 4s infinite;
-}
-
-.hero-sub {
-    font-size: 1.3rem;
-    color: var(--text-dim);
-    margin-bottom: 40px;
-    font-weight: 300;
-}
-
-@keyframes flicker {
-    0%, 100% { opacity: 1; }
-    92% { opacity: 1; }
-    93% { opacity: 0.3; }
-    94% { opacity: 1; }
-    96% { opacity: 0.5; }
-    97% { opacity: 1; }
-}
-
-/* Buttons */
-.btn-primary {
-    display: inline-block;
-    padding: 14px 40px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    background: transparent;
-    border: 1px solid var(--accent-purple);
-    text-decoration: none;
-    letter-spacing: 2px;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-primary:hover {
-    background: var(--accent-purple);
-    box-shadow: 0 0 30px rgba(123, 63, 160, 0.4);
-    color: #fff;
-}
-
-/* Sections */
-.section {
-    padding: 100px 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.section-dark {
-    background: var(--bg-secondary);
-    max-width: 100%;
-    padding-left: 0;
-    padding-right: 0;
-}
-
-.section-dark > * {
-    max-width: 1200px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 30px;
-    padding-right: 30px;
-}
-
-.section-header {
-    margin-bottom: 60px;
-}
-
-.section-tag {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent-purple);
-    letter-spacing: 2px;
-    display: block;
-    margin-bottom: 10px;
-}
-
-.section-header h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-/* About */
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: start;
-}
-
-.about-text p {
-    margin-bottom: 20px;
-    font-size: 1.1rem;
-    color: var(--text-dim);
-    line-height: 1.8;
-}
-
-.about-text p:first-child {
-    color: var(--text-primary);
-}
-
-/* Terminal */
-.about-terminal {
-    background: #0d0d12;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.terminal-header {
-    padding: 10px 15px;
-    background: #1a1a24;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-}
-.dot.red { background: #ff5f56; }
-.dot.yellow { background: #ffbd2e; }
-.dot.green { background: #27ca40; }
-
-.terminal-title {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    margin-left: 10px;
-}
-
-.terminal-body {
-    padding: 20px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.85rem;
-    line-height: 2;
-}
-
-.terminal-body p {
-    color: var(--text-dim);
-}
-
-.terminal-body p:last-child {
-    color: var(--danger);
-}
-
-.blink {
-    animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
-/* Characters */
-.characters-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-
-.char-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.char-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 40px rgba(123, 63, 160, 0.2);
-    border-color: var(--accent-purple);
-}
-
-.char-img-wrap {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-}
-
-.char-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(20%) contrast(1.1);
-    transition: filter 0.3s;
-}
-
-.char-card:hover .char-img-wrap img {
-    filter: grayscale(0%) contrast(1.2);
-}
-
-.char-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 50%, rgba(10, 10, 12, 0.9) 100%);
-}
-
-.overlay-purple {
-    background: linear-gradient(180deg, transparent 50%, rgba(123, 63, 160, 0.3) 100%);
-}
-
-.overlay-dark {
-    background: linear-gradient(180deg, transparent 50%, rgba(20, 0, 40, 0.6) 100%);
-}
-
-.char-info {
-    padding: 20px;
-}
-
-.char-info h3 {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 1.2rem;
-    letter-spacing: 3px;
-    margin-bottom: 5px;
-}
-
-.char-class {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent-purple);
-    letter-spacing: 2px;
-    display: block;
-    margin-bottom: 12px;
-}
-
-.char-info p {
-    font-size: 0.9rem;
-    color: var(--text-dim);
-    line-height: 1.6;
-}
-
-/* Download */
-.download-box {
-    text-align: center;
-    padding: 60px;
-    border: 1px solid var(--border);
-    background: var(--bg-secondary);
-    border-radius: 4px;
-    position: relative;
-}
-
-.download-box::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 3px;
-    background: var(--accent-purple);
-}
-
-.download-box h2 {
-    font-size: 1.8rem;
-    letter-spacing: 3px;
-    margin-bottom: 10px;
-}
-
-.download-box p {
-    color: var(--text-dim);
-    margin-bottom: 30px;
-}
-
-.btn-steam {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 50px;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 1rem;
-    letter-spacing: 2px;
-    color: #fff;
-    background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
-    border: 1px solid #4a90d9;
-    text-decoration: none;
-    transition: all 0.3s;
-}
-
-.btn-steam:hover {
-    background: linear-gradient(135deg, #2a475e 0%, #4a90d9 100%);
-    box-shadow: 0 0 30px rgba(74, 144, 217, 0.3);
-    transform: scale(1.02);
-}
-
-.download-note {
-    margin-top: 20px;
-    font-size: 0.8rem;
-    color: var(--danger);
-}
-
-/* Footer */
-.footer {
-    text-align: center;
-    padding: 40px 30px;
-    border-top: 1px solid var(--border);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-dim);
-}
-
-.footer-id {
-    margin-top: 10px;
-    color: var(--accent-purple);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .characters-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .hero-logo {
-        max-width: 280px;
-    }
-    
-    .nav-links a {
-        margin-left: 15px;
-        font-size: 0.7rem;
-    }
-}
+</body>
+</html>
