@@ -16,84 +16,164 @@
         <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="menu-btn selected" data-ru="СКАЧАТЬ" data-en="DOWNLOAD">
             СКАЧАТЬ
         </a>
-        <a href="#about" class="menu-btn" data-ru="ОБ ИГРЕ" data-en="ABOUT">
+        <button class="menu-btn" onclick="openModal('about')" data-ru="ОБ ИГРЕ" data-en="ABOUT">
             ОБ ИГРЕ
-        </a>
-        <a href="#characters" class="menu-btn" data-ru="ПЕРСОНАЖИ" data-en="CHARACTERS">
+        </button>
+        <button class="menu-btn" onclick="openModal('characters')" data-ru="ПЕРСОНАЖИ" data-en="CHARACTERS">
             ПЕРСОНАЖИ
-        </a>
+        </button>
         <button class="menu-btn lang-btn" id="langToggle" data-ru="ENGLISH" data-en="РУССКИЙ">
             ENGLISH
         </button>
         <a href="https://changed.fandom.com/wiki/Changed_Wiki" target="_blank" class="menu-btn" data-ru="Changed-Wiki" data-en="Changed-Wiki">
             Changed-Wiki
         </a>
-        <a href="#controls" class="menu-btn" data-ru="управление" data-en="controls">
-            управление
-        </a>
+        <button class="menu-btn" onclick="openModal('guide')" data-ru="руководство" data-en="guide">
+            руководство
+        </button>
     </div>
 </div>
 
-<!-- ОБ ИГРЕ -->
-<section id="about" class="info-section">
-    <div class="info-box">
-        <span class="info-close" onclick="document.getElementById('about').style.display='none'">✕</span>
+<!-- МОДАЛКА: ОБ ИГРЕ -->
+<div class="modal-overlay" id="modal-about">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('about')">✕</button>
         <h2 data-ru="ОБ ИГРЕ" data-en="ABOUT">ОБ ИГРЕ</h2>
-        <div class="info-content">
-            <p data-ru="Changed — инди-игра в жанре головоломки, созданная DragonSnow." data-en="Changed is an indie puzzle game created by DragonSnow.">
-                Changed — инди-игра в жанре головоломки, созданная DragonSnow.
+        <div class="modal-content">
+            <p data-ru="Changed — инди-игра в жанре головоломки, созданная китайским разработчиком DragonSnow (兽屋之龙)." data-en="Changed is an indie puzzle game created by Chinese developer DragonSnow.">
+                Changed — инди-игра в жанре головоломки, созданная китайским разработчиком DragonSnow (兽屋之龙).
             </p>
             <p data-ru="Релиз: 4 апреля 2018 года." data-en="Release: April 4, 2018.">Релиз: 4 апреля 2018 года.</p>
             <p data-ru="Платформа: Windows (Steam)." data-en="Platform: Windows (Steam).">Платформа: Windows (Steam).</p>
             <p data-ru="Движок: GameMaker Studio." data-en="Engine: GameMaker Studio.">Движок: GameMaker Studio.</p>
             <p data-ru="Жанр: Головоломка, приключение." data-en="Genre: Puzzle, adventure.">Жанр: Головоломка, приключение.</p>
-            <p data-ru="Сюжет: Главный герой Колин просыпается в лаборатории, полной латексных существ. Его цель — найти выход." data-en="Plot: The protagonist Colin wakes up in a laboratory full of latex creatures. His goal is to find a way out.">
-                Сюжет: Главный герой Колин просыпается в лаборатории, полной латексных существ. Его цель — найти выход.
+            <p data-ru="Сюжет: Главный герой Колин просыпается в заброшенной лаборатории, полной разумных латексных существ. Его цель — найти выход, не поддавшись трансформации." data-en="Plot: The protagonist Colin wakes up in an abandoned laboratory full of sentient latex creatures. His goal is to find a way out without being transformed.">
+                Сюжет: Главный герой Колин просыпается в заброшенной лаборатории, полной разумных латексных существ. Его цель — найти выход, не поддавшись трансформации.
             </p>
         </div>
     </div>
-</section>
+</div>
 
-<!-- ПЕРСОНАЖИ -->
-<section id="characters" class="info-section">
-    <div class="info-box">
-        <span class="info-close" onclick="document.getElementById('characters').style.display='none'">✕</span>
+<!-- МОДАЛКА: ПЕРСОНАЖИ -->
+<div class="modal-overlay" id="modal-characters">
+    <div class="modal-box modal-wide">
+        <button class="modal-close" onclick="closeModal('characters')">✕</button>
         <h2 data-ru="ПЕРСОНАЖИ" data-en="CHARACTERS">ПЕРСОНАЖИ</h2>
-        <div class="char-row">
-            <div class="char-item">
+        <p class="modal-hint" data-ru="Кликни по персонажу для подробной информации" data-en="Click on a character for detailed info">Кликни по персонажу для подробной информации</p>
+        <div class="char-grid">
+            <div class="char-card" onclick="openModal('char-colin')">
                 <img src="colin.jpg" alt="Colin">
                 <span data-ru="КОЛИН" data-en="COLIN">КОЛИН</span>
-                <p class="char-desc" data-ru="Главный герой. Студент, запертый в лаборатории." data-en="Main protagonist. A student trapped in the lab.">Главный герой. Студент, запертый в лаборатории.</p>
             </div>
-            <div class="char-item">
+            <div class="char-card" onclick="openModal('char-puro')">
                 <img src="puro.jpg" alt="Puro">
                 <span data-ru="ПУРО" data-en="PURO">ПУРО</span>
-                <p class="char-desc" data-ru="Латексное существо. Разумный, дружелюбный." data-en="Latex creature. Intelligent and friendly.">Латексное существо. Разумный, дружелюбный.</p>
             </div>
-            <div class="char-item">
+            <div class="char-card" onclick="openModal('char-proton')">
                 <img src="proton.jpg" alt="Proton">
                 <span data-ru="ПРОТОН" data-en="PROTON">ПРОТОН</span>
-                <p class="char-desc" data-ru="Латексное существо. Агрессивный, опасный." data-en="Latex creature. Aggressive and dangerous.">Латексное существо. Агрессивный, опасный.</p>
             </div>
         </div>
     </div>
-</section>
+</div>
 
-<!-- УПРАВЛЕНИЕ -->
-<section id="controls" class="info-section">
-    <div class="info-box">
-        <span class="info-close" onclick="document.getElementById('controls').style.display='none'">✕</span>
-        <h2 data-ru="УПРАВЛЕНИЕ" data-en="CONTROLS">УПРАВЛЕНИЕ</h2>
-        <div class="info-content">
-            <p data-ru="↑ ↓ ← → — движение" data-en="↑ ↓ ← → — movement">↑ ↓ ← → — движение</p>
-            <p data-ru="Z — подтверждение / взаимодействие" data-en="Z — confirm / interact">Z — подтверждение / взаимодействие</p>
-            <p data-ru="X — отмена / назад" data-en="X — cancel / back">X — отмена / назад</p>
-            <p data-ru="Shift — бег" data-en="Shift — run">Shift — бег</p>
+<!-- МОДАЛКА: КОЛИН -->
+<div class="modal-overlay" id="modal-char-colin">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('char-colin')">✕</button>
+        <h2 data-ru="КОЛИН" data-en="COLIN">КОЛИН</h2>
+        <div class="char-detail">
+            <img src="colin.jpg" alt="Colin" class="char-detail-img">
+            <div class="char-detail-info">
+                <p data-ru="Колин (林 Lín) — главный протагонист игры Changed." data-en="Colin (林 Lín) is the main protagonist of Changed.">Колин (林 Lín) — главный протагонист игры Changed.</p>
+                <p data-ru="Возраст: 23+ лет." data-en="Age: 23+ years old.">Возраст: 23+ лет.</p>
+                <p data-ru="Раса: Человек." data-en="Race: Human.">Раса: Человек.</p>
+                <p data-ru="Также известен как 'Human' (Человек) — так его называет Пуро." data-en="Also known as 'Human' — that's what Puro calls him.">Также известен как 'Human' (Человек) — так его называет Пуро.</p>
+                <p data-ru="Проснулся в заброшенной лаборатории Latex Labs с амнезией. Не помнит, как туда попал." data-en="Woke up in the abandoned Latex Labs with amnesia. Doesn't remember how he got there.">Проснулся в заброшенной лаборатории Latex Labs с амнезией. Не помнит, как туда попал.</p>
+                <p data-ru="Относительно худощавый. Боится темноты." data-en="Relatively skinny. Afraid of the dark.">Относительно худощавый. Боится темноты.</p>
+            </div>
         </div>
     </div>
-</section>
+</div>
+
+<!-- МОДАЛКА: ПУРО -->
+<div class="modal-overlay" id="modal-char-puro">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('char-puro')">✕</button>
+        <h2 data-ru="ПУРО" data-en="PURO">ПУРО</h2>
+        <div class="char-detail">
+            <img src="puro.jpg" alt="Puro" class="char-detail-img">
+            <div class="char-detail-info">
+                <p data-ru="Пуро (普罗 Pǔluó) — дейтерагонист Changed." data-en="Puro (普罗 Pǔluó) is the deuteragonist of Changed.">Пуро (普罗 Pǔluó) — дейтерагонист Changed.</p>
+                <p data-ru="Раса: Чёрный латекс (Dark Latex)." data-en="Race: Dark Latex.">Раса: Чёрный латекс (Dark Latex).</p>
+                <p data-ru="Внешность: Антропоморфный волк с белой маской на лице." data-en="Appearance: Anthropomorphic wolf with a white mask on his face.">Внешность: Антропоморфный волк с белой маской на лице.</p>
+                <p data-ru="Единственное латексное существо, способное говорить на человеческом языке." data-en="The only latex creature capable of speaking human language.">Единственное латексное существо, способное говорить на человеческом языке.</p>
+                <p data-ru="Помогает Колину на протяжении всей игры, указывает путь и даёт советы." data-en="Helps Colin throughout the game, shows the way and gives advice.">Помогает Колину на протяжении всей игры, указывает путь и даёт советы.</p>
+                <p data-ru="Одинокий и дружелюбный. Мечтает выбраться из лаборатории." data-en="Lonely and friendly. Dreams of escaping the lab.">Одинокий и дружелюбный. Мечтает выбраться из лаборатории.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА: ПРОТОН -->
+<div class="modal-overlay" id="modal-char-proton">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('char-proton')">✕</button>
+        <h2 data-ru="ПРОТОН" data-en="PROTON">ПРОТОН</h2>
+        <div class="char-detail">
+            <img src="proton.jpg" alt="Proton" class="char-detail-img">
+            <div class="char-detail-info">
+                <p data-ru="Протон — одно из латексных существ лаборатории." data-en="Proton is one of the latex creatures in the laboratory.">Протон — одно из латексных существ лаборатории.</p>
+                <p data-ru="Раса: Латексное существо." data-en="Race: Latex creature.">Раса: Латексное существо.</p>
+                <p data-ru="Агрессивный и опасный. Не способен к коммуникации." data-en="Aggressive and dangerous. Unable to communicate.">Агрессивный и опасный. Не способен к коммуникации.</p>
+                <p data-ru="Представляет угрозу для Колина при встрече." data-en="Poses a threat to Colin upon encounter.">Представляет угрозу для Колина при встрече.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА: РУКОВОДСТВО -->
+<div class="modal-overlay" id="modal-guide">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal('guide')">✕</button>
+        <h2 data-ru="РУКОВОДСТВО" data-en="GUIDE">РУКОВОДСТВО</h2>
+        <div class="modal-content">
+            <h3 data-ru="УПРАВЛЕНИЕ:" data-en="CONTROLS:">УПРАВЛЕНИЕ:</h3>
+            <p data-ru="↑ ↓ ← → (стрелочки) — движение" data-en="↑ ↓ ← → (arrow keys) — movement">↑ ↓ ← → (стрелочки) — движение</p>
+            <p data-ru="Z / Enter — взаимодействие / подтверждение" data-en="Z / Enter — interact / confirm">Z / Enter — взаимодействие / подтверждение</p>
+            <p data-ru="X / Shift — отмена / назад" data-en="X / Shift — cancel / back">X / Shift — отмена / назад</p>
+            <br>
+            <h3 data-ru="СОВЕТЫ:" data-en="TIPS:">СОВЕТЫ:</h3>
+            <p data-ru="• Избегай луж чёрного латекса — мгновенная трансформация" data-en="• Avoid black latex puddles — instant transformation">• Избегай луж чёрного латекса — мгновенная трансформация</p>
+            <p data-ru="• Белый латекс менее опасен, но всё равно угроза" data-en="• White latex is less dangerous but still a threat">• Белый латекс менее опасен, но всё равно угроза</p>
+            <p data-ru="• Сохраняйся у компьютеров (зелёные экраны)" data-en="• Save at computers (green screens)">• Сохраняйся у компьютеров (зелёные экраны)</p>
+            <p data-ru="• У Пуро можно попросить помощь — он укажет путь" data-en="• You can ask Puro for help — he will show the way">• У Пуро можно попросить помощь — он укажет путь</p>
+            <p data-ru="• В игре несколько концовок" data-en="• The game has multiple endings">• В игре несколько концовок</p>
+        </div>
+    </div>
+</div>
 
 <script>
+    // Открытие модалки
+    function openModal(id) {
+        document.getElementById('modal-' + id).classList.add('active');
+    }
+
+    // Закрытие модалки
+    function closeModal(id) {
+        document.getElementById('modal-' + id).classList.remove('active');
+    }
+
+    // Закрытие по клику на оверлей
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+    });
+
+    // Переключатель языка
     let currentLang = 'ru';
     const langBtn = document.getElementById('langToggle');
 
