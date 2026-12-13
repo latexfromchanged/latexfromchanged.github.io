@@ -3,231 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Changed — Fan Site</title>
+    <title>Changed</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <nav class="topnav">
-        <div class="nav-inner">
-            <a href="#" class="nav-logo">Changed</a>
-            <div class="nav-links">
-                <a href="#about">Об игре</a>
-                <a href="#why">Почему стоит играть</a>
-                <a href="#characters">Персонажи</a>
-                <a href="#facts">Факты</a>
-                <a href="#gallery">Галерея</a>
+
+<!-- Scanline overlay -->
+<div class="scanlines"></div>
+<div class="noise"></div>
+
+<!-- Navigation -->
+<nav class="topnav">
+    <div class="nav-inner">
+        <span class="nav-logo">CHANGED</span>
+        <div class="nav-links">
+            <a href="#about">СИСТЕМА</a>
+            <a href="#characters">СУЩНОСТИ</a>
+            <a href="#download">ЗАГРУЗКА</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
+        <p class="hero-tagline">СИСТЕМА НЕ СТАБИЛЬНА. ВЫХОД НЕ НАЙДЕН.</p>
+        <p class="hero-sub">Выбирайся. Не поддавайся. Выживай.</p>
+        <a href="#download" class="btn-primary">▶ ИНИЦИАЛИЗИРОВАТЬ</a>
+    </div>
+</header>
+
+<!-- About -->
+<section id="about" class="section">
+    <div class="section-header">
+        <span class="section-tag">// СИСТЕМА</span>
+        <h2>ПРОТОКОЛ НАБЛЮДЕНИЯ</h2>
+    </div>
+    <div class="about-grid">
+        <div class="about-text">
+            <p>Ты просыпаешься в заброшенной лаборатории. Вокруг — только пустота, ржавые стены и странная жидкость, покрывающая всё.</p>
+            <p>Она живая. Она разумная. И она хочет тебя изменить.</p>
+            <p>Каждый шаг — выбор. Каждый контакт — угроза. Единственный путь — вперёд.</p>
+        </div>
+        <div class="about-terminal">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">system_log.txt</span>
+            </div>
+            <div class="terminal-body">
+                <p>> [00:00:01] SUBJECT: Colin</p>
+                <p>> [00:00:01] STATUS: Containment breach</p>
+                <p>> [00:00:02] WARNING: Latex entities detected</p>
+                <p>> [00:00:03] PROTOCOL: Assimilation sequence</p>
+                <p>> [00:00:04] ...</p>
+                <p class="blink">>> CONNECTION LOST_</p>
             </div>
         </div>
-    </nav>
+    </div>
+</section>
 
-    <header class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-inner">
-            <img src="Changed_logo.jpg" alt="Changed" class="hero-logo">
-            <p class="hero-tagline">Выбирайся. Не поддавайся. Выживай.</p>
-            <a href="#about" class="hero-cta">Узнать больше ↓</a>
+<!-- Characters -->
+<section id="characters" class="section section-dark">
+    <div class="section-header">
+        <span class="section-tag">// СУЩНОСТИ</span>
+        <h2>ОБНАРУЖЕНЫЕ ОБЪЕКТЫ</h2>
+    </div>
+    <div class="characters-grid">
+        <div class="char-card">
+            <div class="char-img-wrap">
+                <img src="colin.jpg" alt="Colin">
+                <div class="char-overlay"></div>
+            </div>
+            <div class="char-info">
+                <h3>COLIN</h3>
+                <span class="char-class">SUBJECT // HUMAN</span>
+                <p>Студент колледжа. Заперт в лаборатории против воли. Единственный, кто ещё не изменился.</p>
+            </div>
         </div>
-    </header>
-
-    <main>
-        <!-- Об игре -->
-        <section id="about" class="section">
-            <div class="section-inner">
-                <div class="about-grid">
-                    <div class="about-text">
-                        <div class="section-label">Об игре</div>
-                        <h2>Лаборатория ждёт</h2>
-                        <p>Changed — это инди-игра от DragonSnow, в которой ты играешь за парня по имени Колин. Он просыпается в странной лаборатории, полной латексных существ, и единственная цель — выбраться живым.</p>
-                        <p>Никакого оружия. Никаких суперспособностей. Только ты, твои ноги и куча липких врагов, которые хотят превратить тебя в одного из них.</p>
-                    </div>
-                    <div class="about-meta">
-                        <div class="meta-item"><span>Жанр</span><strong>Puzzle / Adventure</strong></div>
-                        <div class="meta-item"><span>Разработчик</span><strong>DragonSnow</strong></div>
-                        <div class="meta-item"><span>Платформа</span><strong>PC (Steam)</strong></div>
-                        <div class="meta-item"><span>Движок</span><strong>RPG Maker</strong></div>
-                    </div>
-                </div>
+        <div class="char-card">
+            <div class="char-img-wrap">
+                <img src="puro.jpg" alt="Puro">
+                <div class="char-overlay overlay-purple"></div>
             </div>
-        </section>
-
-        <!-- Почему стоит играть -->
-        <section id="why" class="section section-dark">
-            <div class="section-inner">
-                <div class="section-label">Почему стоит играть</div>
-                <h2>То, что делает Changed особенной</h2>
-                <div class="why-grid">
-                    <div class="why-card">
-                        <div class="why-icon">🎮</div>
-                        <h3>Стелс без оружия</h3>
-                        <p>Никаких пушек и мечей. Только прячься, беги и думай. Каждый шаг может быть последним.</p>
-                    </div>
-                    <div class="why-card">
-                        <div class="why-icon">🐺</div>
-                        <h3>Puro</h3>
-                        <p>Один из самых запоминающихся NPC в инди-играх. Чёрный латексный волк с характером и сердцем.</p>
-                    </div>
-                    <div class="why-card">
-                        <div class="why-icon">📖</div>
-                        <h3>Несколько концовок</h3>
-                        <p>Твои решения влияют на финал. Хорошая, плохая, странная — выбирай сам.</p>
-                    </div>
-                    <div class="why-card">
-                        <div class="why-icon">🎨</div>
-                        <h3>Уникальный стиль</h3>
-                        <p>Пиксельная графика, минималистичный дизайн и атмосфера, которую не спутаешь ни с чем.</p>
-                    </div>
-                </div>
+            <div class="char-info">
+                <h3>PURO</h3>
+                <span class="char-class">ENTITY // WHITE LATEX</span>
+                <p>Латексный волк. Разумный. Одинокий. Говорит на обломках языка тех, кого поглотил.</p>
             </div>
-        </section>
-
-        <!-- Персонажи -->
-        <section id="characters" class="section">
-            <div class="section-inner">
-                <div class="section-label">Персонажи</div>
-                <h2>Те, кого ты встретишь</h2>
-
-                <article class="char-block">
-                    <div class="char-visual">
-                        <img src="colin.jpg" alt="Колин">
-                    </div>
-                    <div class="char-body">
-                        <h3>Колин</h3>
-                        <div class="char-tags">
-                            <span>Главный герой</span>
-                            <span>Человек</span>
-                        </div>
-                        <p>Обычный парень без каких-либо суперсил. Проснулся в лаборатории — не помнит как. Единственное что у него есть — инстинкт выживания и желание выбраться.</p>
-                    </div>
-                </article>
-
-                <article class="char-block">
-                    <div class="char-visual">
-                        <img src="puro.jpg" alt="Puro">
-                    </div>
-                    <div class="char-body">
-                        <h3>Puro</h3>
-                        <div class="char-tags">
-                            <span>Союзник</span>
-                            <span>Латексный волк</span>
-                        </div>
-                        <p>Чёрный латексный волк. Говорит. Думает. Помогает. Полная противоположность всем остальным существам в лаборатории. Станет твоим единственным другом в этом месте.</p>
-                    </div>
-                </article>
-
-                <article class="char-block">
-                    <div class="char-visual">
-                        <img src="proton.jpg" alt="Латекс">
-                    </div>
-                    <div class="char-body">
-                        <h3>Латексные существа</h3>
-                        <div class="char-tags">
-                            <span>Враги</span>
-                            <span>Латекс</span>
-                        </div>
-                        <p>Белые, липкие, без мозгов. Их одна цель — превратить тебя в одного из них. Беги. Прячься. Не трогай.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Факты -->
-        <section id="facts" class="section section-alt">
-            <div class="section-inner">
-                <div class="section-label">Интересные факты</div>
-                <h2>А ты знал?</h2>
-                <div class="facts-list">
-                    <div class="fact-item">
-                        <div class="fact-num">01</div>
-                        <div class="fact-text">
-                            <strong>Создана одним человеком</strong>
-                            <p>DragonSnow (Latte) разработал игру практически в одиночку — код, арт, дизайн, музыка.</p>
-                        </div>
-                    </div>
-                    <div class="fact-item">
-                        <div class="fact-num">02</div>
-                        <div class="fact-text">
-                            <strong>RPG Maker</strong>
-                            <p>Игра сделана на движке RPG Maker — том самом, на котором делают японские RPG. Но DragonSnow выжал из него максимум.</p>
-                        </div>
-                    </div>
-                    <div class="fact-item">
-                        <div class="fact-num">03</div>
-                        <div class="fact-text">
-                            <strong>Puro — имя собственное</strong>
-                            <p>Имя Puro происходит от испанского "puro" — чистый. Иронично для латексного существа.</p>
-                        </div>
-                    </div>
-                    <div class="fact-item">
-                        <div class="fact-num">04</div>
-                        <div class="fact-text">
-                            <strong>Несколько концовок</strong>
-                            <p>В игре есть как минимум 3 разных финала. Хорошая концовка считается одной из самых трогательных в инди-сцене.</p>
-                        </div>
-                    </div>
-                    <div class="fact-item">
-                        <div class="fact-num">05</div>
-                        <div class="fact-text">
-                            <strong>Бесплатная версия</strong>
-                            <p>Существует бесплатная демо-версия игры. Полная версия доступна в Steam.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Галерея -->
-        <section id="gallery" class="section">
-            <div class="section-inner">
-                <div class="section-label">Галерея</div>
-                <h2>Изображения</h2>
-                <div class="gallery-grid">
-                    <figure class="gallery-item">
-                        <img src="Changed_logo.jpg" alt="Changed Logo">
-                        <figcaption>Логотип</figcaption>
-                    </figure>
-                    <figure class="gallery-item">
-                        <img src="colin.jpg" alt="Колин">
-                        <figcaption>Колин</figcaption>
-                    </figure>
-                    <figure class="gallery-item">
-                        <img src="puro.jpg" alt="Puro">
-                        <figcaption>Puro</figcaption>
-                    </figure>
-                    <figure class="gallery-item">
-                        <img src="proton.jpg" alt="Латекс">
-                        <figcaption>Латексное существо</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA -->
-        <section class="section section-cta">
-            <div class="section-inner">
-                <h2>Готов попробовать?</h2>
-                <p>Changed доступна в Steam. Есть бесплатная демо-версия.</p>
-                <a href="https://store.steampowered.com/app/890780/Changed/" target="_blank" class="cta-button">Открыть в Steam →</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-inner">
-            <span>Changed Fan Site — сделано фанатами для фанатов</span>
-            <span>Changed © DragonSnow / Latte</span>
         </div>
-    </footer>
+        <div class="char-card">
+            <div class="char-img-wrap">
+                <img src="proton.jpg" alt="Proton">
+                <div class="char-overlay overlay-dark"></div>
+            </div>
+            <div class="char-info">
+                <h3>PROTON</h3>
+                <span class="char-class">ENTITY // BLACK LATEX</span>
+                <p>Тёмный волк. Агрессивен. Не говорит. Не просит. Забирает.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
+<!-- Download -->
+<section id="download" class="section">
+    <div class="download-box">
+        <h2>ПОЛУЧИТЬ ДОСТУП</h2>
+        <p>Оригинальная игра. Бесплатно. Steam.</p>
+        <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="btn-steam">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 5.52 4.48 10 10 10 5.52 0 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            СКАЧАТЬ В STEAM
+        </a>
+        <p class="download-note">⚠ Содержит контент для взрослых</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>CHANGED © DragonSnow | Фан-сайт | Не аффилирован с автором</p>
+    <p class="footer-id">SESSION_ID: 7f3a2c91 | STATUS: ACTIVE</p>
+</footer>
+
 </body>
 </html>
