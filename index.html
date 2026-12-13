@@ -1,190 +1,87 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changed</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
 
-body {
-    background: #000;
-    overflow-x: hidden;
-    font-family: 'Press Start 2P', monospace;
-}
+<div class="menu-screen">
+    <!-- Фон -->
+    <img src="132807.png" class="bg-image" alt="">
 
-/* ===== ГЛАВНЫЙ ЭКРАН ===== */
-.menu-screen {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    <!-- Логотип -->
+    <img src="Changed_logo.jpg" class="logo" alt="Changed">
 
-.bg-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left center;
-    z-index: 0;
-}
+    <!-- Меню -->
+    <div class="menu-box">
+        <a href="https://store.steampowered.com/app/814540/Changed/" target="_blank" class="menu-btn selected">
+            СКАЧАТЬ
+        </a>
+        <a href="#about" class="menu-btn">
+            ОБ ИГРЕ
+        </a>
+        <a href="#characters" class="menu-btn">
+            ПЕРСОНАЖИ
+        </a>
+        <a href="#" class="menu-btn">
+            РУССКИЙ
+        </a>
+        <a href="https://changed.fandom.com/wiki/Changed_Wiki" target="_blank" class="menu-btn">
+            Changed-Wiki
+        </a>
+        <a href="#guide" class="menu-btn">
+            руководство
+        </a>
+    </div>
+</div>
 
-.logo {
-    position: absolute;
-    top: 15%;
-    right: 10%;
-    width: 35%;
-    max-width: 500px;
-    z-index: 1;
-    image-rendering: pixelated;
-}
+<!-- Секции (скрыты, появляются при клике) -->
+<section id="about" class="info-section">
+    <div class="info-box">
+        <span class="info-close" onclick="document.getElementById('about').style.display='none'">✕</span>
+        <h2>ОБ ИГРЕ</h2>
+        <p>Changed — инди-игра 2018 года, созданная DragonSnow.</p>
+        <p>Жанр: головоломка / приключение.</p>
+        <p>Платформы: Windows (Steam).</p>
+        <p>Цена: Бесплатно.</p>
+    </div>
+</section>
 
-/* ===== МЕНЮ КНОПОК ===== */
-.menu-box {
-    position: absolute;
-    right: 12%;
-    top: 45%;
-    transform: translateY(-50%);
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    background: #555;
-    border: 2px solid #888;
-    padding: 4px;
-    width: 280px;
-}
+<section id="characters" class="info-section">
+    <div class="info-box">
+        <span class="info-close" onclick="document.getElementById('characters').style.display='none'">✕</span>
+        <h2>ПЕРСОНАЖИ</h2>
+        <div class="char-row">
+            <div class="char-item">
+                <img src="colin.jpg" alt="Colin">
+                <span>COLIN</span>
+            </div>
+            <div class="char-item">
+                <img src="puro.jpg" alt="Puro">
+                <span>PURO</span>
+            </div>
+            <div class="char-item">
+                <img src="proton.jpg" alt="Proton">
+                <span>PROTON</span>
+            </div>
+        </div>
+    </div>
+</section>
 
-.menu-btn {
-    display: block;
-    padding: 10px 16px;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 11px;
-    color: #fff;
-    text-decoration: none;
-    background: transparent;
-    border: none;
-    text-align: left;
-    cursor: pointer;
-    transition: background 0.05s;
-    letter-spacing: 1px;
-}
+<section id="guide" class="info-section">
+    <div class="info-box">
+        <span class="info-close" onclick="document.getElementById('guide').style.display='none'">✕</span>
+        <h2>РУКОВОДСТВО</h2>
+        <p>WASD — движение</p>
+        <p>Пробел — взаимодействие</p>
+        <p>Избегай луж. Не трогай латекс.</p>
+        <p>Иди вперёд. Найди выход.</p>
+    </div>
+</section>
 
-.menu-btn:hover,
-.menu-btn.selected {
-    background: #888;
-}
-
-.menu-btn.selected {
-    background: #999;
-}
-
-/* ===== ИНФО-СЕКЦИИ ===== */
-.info-section {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-}
-
-.info-section:target {
-    display: flex;
-}
-
-.info-box {
-    background: #555;
-    border: 3px solid #888;
-    padding: 30px;
-    max-width: 600px;
-    width: 90%;
-    position: relative;
-    color: #fff;
-}
-
-.info-box h2 {
-    font-size: 14px;
-    margin-bottom: 20px;
-    letter-spacing: 2px;
-    border-bottom: 2px solid #888;
-    padding-bottom: 10px;
-}
-
-.info-box p {
-    font-size: 9px;
-    line-height: 2.5;
-    margin-bottom: 10px;
-}
-
-.info-close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 16px;
-    color: #fff;
-    cursor: pointer;
-    background: none;
-    border: none;
-    font-family: 'Press Start 2P', monospace;
-}
-
-.info-close:hover {
-    color: #ff4444;
-}
-
-/* Персонажи */
-.char-row {
-    display: flex;
-    gap: 20px;
-    margin-top: 20px;
-    flex-wrap: wrap;
-}
-
-.char-item {
-    text-align: center;
-}
-
-.char-item img {
-    width: 140px;
-    height: 140px;
-    object-fit: cover;
-    border: 3px solid #888;
-    image-rendering: pixelated;
-    display: block;
-    margin-bottom: 8px;
-}
-
-.char-item span {
-    font-size: 8px;
-    letter-spacing: 2px;
-}
-
-/* ===== АДАПТИВ ===== */
-@media (max-width: 768px) {
-    .logo {
-        width: 60%;
-        top: 10%;
-        right: 50%;
-        transform: translateX(50%);
-    }
-
-    .menu-box {
-        right: 50%;
-        transform: translateX(50%);
-        top: 55%;
-        width: 240px;
-    }
-
-    .menu-btn {
-        font-size: 9px;
-        padding: 8px 12px;
-    }
-}
+</body>
+</html>
